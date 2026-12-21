@@ -1,0 +1,1120 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if (!localStorage.getItem("xpstore_usuario_logado")) location.replace("Index.html");</script>
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Perfil de usuário, estatísticas e conquistas na XP Store.">
+  <title>PERFIL | XP STORE</title>
+  <link rel="stylesheet" href="fontes.css">
+  <link rel="stylesheet" href="Perfil.css">
+  <link rel="icon" type="image/png" href="Assets/logo.png">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="Inicio.html" class="brand" aria-label="XP Store — início">
+        <img src="Assets/logo.png" alt="Logo XP STORE">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="Biblioteca.html" class="nav-icon" aria-label="Biblioteca" title="Biblioteca">
+          <img src="SVG/Livro.svg" alt="Biblioteca">
+        </a>
+        <a href="Carrinho.html" class="nav-icon" aria-label="Carrinho" title="Carrinho">
+          <img src="SVG/Carrinho.svg" alt="Carrinho">
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <a class="nav-icon profile-icon is-active" href="#top" aria-label="Conta" title="Conta">
+          <img src="SVG/Perfil.svg" alt="Perfil">
+          <span class="account-label">CONTA</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="linha-led"></div>
+
+  <main class="page-shell">
+    <section class="profile-hero" aria-labelledby="profile-name">
+      <div class="hero-backdrop" id="hero-backdrop" aria-hidden="true"></div>
+      <span class="hud-corner hud-tl" aria-hidden="true"></span>
+      <span class="hud-corner hud-tr" aria-hidden="true"></span>
+      <span class="hud-corner hud-bl" aria-hidden="true"></span>
+      <span class="hud-corner hud-br" aria-hidden="true"></span>
+
+      <div class="profile-avatar-wrap">
+        <div class="avatar-ring">
+          <div class="profile-avatar" id="profile-avatar-box" title="Clique para alterar a foto de perfil">
+            <img id="profile-avatar-img" src="SVG/Perfil.svg" alt="Avatar de Jogador">
+            <span class="avatar-quick-edit">ALTERAR FOTO</span>
+          </div>
+        </div>
+        <span class="online-status" title="Online agora"></span>
+        <span class="status-pill">ONLINE</span>
+      </div>
+
+      <div class="profile-info">
+        <div class="profile-title-row">
+          <h1 id="profile-name">NOME DA PESSOA</h1>
+          <span class="level-badge">NÍVEL 24</span>
+          <span class="rank-tag" id="profile-title-tag">CAÇADOR DE PLATINAS</span>
+        </div>
+
+        <p class="profile-bio" id="profile-bio">Explorador de mundos sombrios, caçador de platinas e entusiasta de RPGs de ação.</p>
+
+        <div class="xp-progress-block" aria-label="Progresso de experiência">
+          <div class="xp-labels">
+            <span>PROGRESSO DE NÍVEL • EXP. ATUAL</span>
+            <strong>2.450 / 3.000 XP <small>(82%)</small></strong>
+          </div>
+          <div class="xp-track">
+            <span class="xp-fill" style="width: 82%"></span>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <img src="SVG/Biblioteca.svg" alt="">
+            </div>
+            <div class="stat-text">
+              <strong>42</strong>
+              <span>Jogos na Biblioteca</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <img src="SVG/Conquistas.svg" alt="">
+            </div>
+            <div class="stat-text">
+              <strong>186</strong>
+              <span>Conquistas</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon" aria-hidden="true">
+              <img src="SVG/Tempo.svg" alt="">
+            </div>
+            <div class="stat-text">
+              <strong>312h</strong>
+              <span>Tempo de Jogo</span>
+            </div>
+          </div>
+
+          <div class="stat-card is-highlight">
+            <div class="stat-icon" aria-hidden="true">
+              <img src="SVG/Platinas.svg" alt="">
+            </div>
+            <div class="stat-text">
+              <strong>12</strong>
+              <span>Platinas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="edit-profile-btn" id="btn-editar" type="button" title="Personalizar perfil" aria-label="Personalizar perfil">
+        <span class="edit-ico">✎</span>
+        <span class="edit-txt">PERSONALIZAR</span>
+      </button>
+    </section>
+
+    <section class="achievements-section" id="conquistas" aria-labelledby="achievements-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">HALL DA FAMA</p>
+          <h2 id="achievements-title">Conquistas em Destaque</h2>
+        </div>
+        <span class="heading-rule" aria-hidden="true"></span>
+        <div class="filter-pills" role="group" aria-label="Filtrar conquistas">
+          <button type="button" class="filter-btn is-active" data-filter="all">Todas (6)</button>
+          <button type="button" class="filter-btn" data-filter="complete">Platinadas (2)</button>
+          <button type="button" class="filter-btn" data-filter="progress">Em Progresso (4)</button>
+        </div>
+      </div>
+
+      <div class="achievements-grid" id="achievements-grid">
+        <article class="achievement-card is-complete-card" data-status="complete">
+          <div class="achievement-game">
+            <span>ELDEN RING</span>
+            <span class="rarity-badge is-legendary">LENDÁRIA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon is-gold">♛</span>
+            <h3>Lorde Prístino</h3>
+            <p>Alcançou o final principal e derrotou todos os semideuses das Terras Intermédias.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 100%"></span></div>
+              <span class="achievement-progress is-complete">100% Concluído</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="achievement-card" data-status="progress">
+          <div class="achievement-game">
+            <span>CYBERPUNK 2077</span>
+            <span class="rarity-badge is-epic">ÉPICA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon">★</span>
+            <h3>Lenda de Night City</h3>
+            <p>Atingiu o nível máximo de reputação e completou todos os contratos de mercenário.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 85%"></span></div>
+              <span class="achievement-progress">85% Concluído</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="achievement-card" data-status="progress">
+          <div class="achievement-game">
+            <span>HOLLOW KNIGHT</span>
+            <span class="rarity-badge is-epic">ÉPICA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon">★</span>
+            <h3>Coração do Vazio</h3>
+            <p>Unificou o abismo e superou os desafios do Panteão de Hallownest.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 92%"></span></div>
+              <span class="achievement-progress">92% Concluído</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="achievement-card is-extra" data-status="progress" hidden>
+          <div class="achievement-game">
+            <span>SEKIRO: SHADOWS DIE TWICE</span>
+            <span class="rarity-badge is-rare">RARA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon">★</span>
+            <h3>Mestre da Lâmina</h3>
+            <p>Dominou todas as técnicas de combate shinobi sem hesitar.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 78%"></span></div>
+              <span class="achievement-progress">78% Concluído</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="achievement-card is-extra" data-status="progress" hidden>
+          <div class="achievement-game">
+            <span>RED DEAD REDEMPTION 2</span>
+            <span class="rarity-badge is-epic">ÉPICA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon">★</span>
+            <h3>Lenda do Oeste</h3>
+            <p>Explorou cada estado da fronteira e completou a jornada da gangue.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 90%"></span></div>
+              <span class="achievement-progress">90% Concluído</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="achievement-card is-extra is-complete-card" data-status="complete" hidden>
+          <div class="achievement-game">
+            <span>GOD OF WAR</span>
+            <span class="rarity-badge is-legendary">LENDÁRIA</span>
+          </div>
+          <div class="achievement-body">
+            <span class="achievement-icon is-gold">♛</span>
+            <h3>Pai e Filho</h3>
+            <p>Chegou ao pico mais alto dos reinos nórdicos e derrotou a Rainha Valquíria.</p>
+            <div class="ach-meter">
+              <div class="ach-meter-track"><span style="width: 100%"></span></div>
+              <span class="achievement-progress is-complete">100% Concluído</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button class="btn-ver-mais" id="toggle-conquistas" type="button" aria-expanded="false">
+        VER MAIS CONQUISTAS
+      </button>
+    </section>
+  </main>
+
+  <!-- MODAL DE PERSONALIZAÇÃO DO PERFIL -->
+  <div class="modal-backdrop" id="edit-modal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">PERSONALIZAR PERFIL DE JOGADOR</h3>
+        <button type="button" class="modal-close" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" data-tab="tab-identidade" role="tab">Identidade</button>
+        <button type="button" class="modal-tab" data-tab="tab-imagens" role="tab">Foto & Banner</button>
+        <button type="button" class="modal-tab" data-tab="tab-aparencia" role="tab">Cor & Fundo</button>
+      </div>
+
+      <form id="edit-profile-form" class="modal-form">
+        <!-- ABA 1: IDENTIDADE -->
+        <div class="tab-panel" id="tab-identidade">
+          <label class="field-label" for="input-nome">Nome de usuário</label>
+          <input class="field-input" id="input-nome" type="text" maxlength="28" required>
+
+          <label class="field-label" for="input-titulo">Título / Especialidade</label>
+          <input class="field-input" id="input-titulo" type="text" maxlength="26" placeholder="Ex.: Caçador de Platinas">
+
+          <label class="field-label" for="input-bio">Biografia</label>
+          <textarea class="field-input field-textarea" id="input-bio" rows="3" maxlength="160" required></textarea>
+        </div>
+
+        <!-- ABA 2: FOTO DE PERFIL & BANNER -->
+        <div class="tab-panel" id="tab-imagens" hidden>
+          <span class="field-label">Foto de Perfil (Avatar)</span>
+          <div class="media-upload-grid">
+            <div class="preview-avatar-box" id="preview-avatar-box" title="Clique para escolher foto">
+              <img id="preview-avatar-img" src="SVG/Perfil.svg" alt="Pré-visualização do avatar">
+            </div>
+            <div class="upload-controls">
+              <div class="upload-btn-row">
+                <label class="btn-file-upload" for="input-avatar-file">ESCOLHER FOTO DO PC</label>
+                <input class="hidden-file-input" id="input-avatar-file" type="file" accept="image/*">
+                <button type="button" class="btn-file-remove" id="btn-remover-avatar">PADRÃO</button>
+              </div>
+              <input class="field-input field-input-sm" id="input-avatar-url" type="url" placeholder="Ou cola o link (URL) da foto...">
+            </div>
+          </div>
+
+          <span class="field-label">Imagem do Banner do Perfil</span>
+          <div class="media-upload-grid">
+            <div class="preview-wide-box" id="preview-banner-box" title="Clique para escolher imagem do banner">CLIQUE PARA ENVIAR BANNER</div>
+            <div class="upload-controls">
+              <div class="upload-btn-row">
+                <label class="btn-file-upload" for="input-banner-file">ESCOLHER IMAGEM DO PC</label>
+                <input class="hidden-file-input" id="input-banner-file" type="file" accept="image/*">
+                <button type="button" class="btn-file-remove" id="btn-remover-banner">PADRÃO</button>
+              </div>
+              <input class="field-input field-input-sm" id="input-banner-url" type="url" placeholder="Ou cola o link (URL) de uma imagem para o banner...">
+            </div>
+          </div>
+
+          <div class="preset-thumbs" aria-label="Banners predefinidos">
+            <button type="button" class="preset-thumb-btn" data-banner="Assets/banner-generos.jpeg" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('Assets/banner-generos.jpeg');">PADRÃO</button>
+            <button type="button" class="preset-thumb-btn" data-banner="linear-gradient(135deg, #0b192c, #1d4ed8, #06b6d4)" style="background: linear-gradient(135deg, #0b192c, #1d4ed8, #06b6d4);">CYBER</button>
+            <button type="button" class="preset-thumb-btn" data-banner="linear-gradient(135deg, #1f0a14, #be123c, #f59e0b)" style="background: linear-gradient(135deg, #1f0a14, #be123c, #f59e0b);">CARMEZIM</button>
+            <button type="button" class="preset-thumb-btn" data-banner="linear-gradient(135deg, #091e16, #059669, #34d399)" style="background: linear-gradient(135deg, #091e16, #059669, #34d399);">ESMERALDA</button>
+          </div>
+        </div>
+
+        <!-- ABA 3: COR DO PERFIL & FUNDO DA PÁGINA -->
+        <div class="tab-panel" id="tab-aparencia" hidden>
+          <span class="field-label">Cor de Destaque do Perfil</span>
+          <div class="swatch-grid" id="accent-swatches">
+            <button type="button" class="color-swatch" data-accent="#3b6ea5" style="background-color: #3b6ea5;" title="Azul XP (Padrão)"></button>
+            <button type="button" class="color-swatch" data-accent="#008cff" style="background-color: #008cff;" title="Azul Neon"></button>
+            <button type="button" class="color-swatch" data-accent="#10b981" style="background-color: #10b981;" title="Esmeralda"></button>
+            <button type="button" class="color-swatch" data-accent="#ef4444" style="background-color: #ef4444;" title="Carmesim"></button>
+            <button type="button" class="color-swatch" data-accent="#a855f7" style="background-color: #a855f7;" title="Roxo Arcano"></button>
+            <button type="button" class="color-swatch" data-accent="#f59e0b" style="background-color: #f59e0b;" title="Dourado Lendário"></button>
+            <button type="button" class="color-swatch" data-accent="#ec4899" style="background-color: #ec4899;" title="Magenta"></button>
+            <label class="custom-color-wrap">
+              <span>Livre:</span>
+              <input type="color" id="input-accent-color" value="#3b6ea5" aria-label="Cor de destaque livre">
+            </label>
+          </div>
+
+          <span class="field-label">Imagem de Fundo da Página</span>
+          <div class="media-upload-grid">
+            <div class="preview-wide-box" id="preview-pagebg-box" title="Clique para escolher imagem de fundo">CLIQUE PARA ENVIAR FUNDO</div>
+            <div class="upload-controls">
+              <div class="upload-btn-row">
+                <label class="btn-file-upload" for="input-pagebg-file">ESCOLHER IMAGEM DO PC</label>
+                <input class="hidden-file-input" id="input-pagebg-file" type="file" accept="image/*">
+                <button type="button" class="btn-file-remove" id="btn-remover-pagebg">SEM IMAGEM</button>
+              </div>
+              <input class="field-input field-input-sm" id="input-pagebg-url" type="url" placeholder="Ou cola o link (URL) de uma imagem de fundo...">
+              <div class="range-row">
+                <span class="field-hint">Escurecer imagem:</span>
+                <input type="range" id="input-bg-overlay" min="15" max="92" value="55" aria-label="Escurecer imagem de fundo">
+                <span class="field-hint" id="overlay-value-label">55%</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="field-label">Cor Base do Fundo da Página</span>
+          <div class="swatch-grid" id="bg-swatches">
+            <button type="button" class="color-swatch" data-bg="#070b10" style="background-color: #070b10;" title="Noite Profunda (Padrão)"></button>
+            <button type="button" class="color-swatch" data-bg="#0a1220" style="background-color: #0a1220;" title="Azul Abissal"></button>
+            <button type="button" class="color-swatch" data-bg="#120b1c" style="background-color: #120b1c;" title="Obsidiana Roxa"></button>
+            <button type="button" class="color-swatch" data-bg="#091512" style="background-color: #091512;" title="Floresta Sombria"></button>
+            <button type="button" class="color-swatch" data-bg="#170b0e" style="background-color: #170b0e;" title="Rubi Escuro"></button>
+            <button type="button" class="color-swatch" data-bg="#121215" style="background-color: #121215;" title="Grafite"></button>
+            <label class="custom-color-wrap">
+              <span>Livre:</span>
+              <input type="color" id="input-bg-color" value="#070b10" aria-label="Cor de fundo livre">
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-reset-all" id="btn-restaurar-tudo">RESTAURAR PADRÃO</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-cancelar" id="btn-cancelar-modal">CANCELAR</button>
+            <button type="submit" class="btn-guardar">GUARDAR ALTERAÇÕES</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="profile">
+    <div class="footer-container">
+      <div class="footer-topo">
+        <div class="footer-marca">
+          <img src="Assets/logo.png" alt="Logo XP STORE">
+          <div>
+            <span class="footer-titulo">XP STORE</span>
+            <p class="footer-slogan">O seu universo digital de jogos em alto contraste.</p>
+          </div>
+        </div>
+
+        <nav class="footer-links">
+          <a href="Inicio.html">Início</a>
+          <a href="Biblioteca.html">Biblioteca</a>
+          <a href="Inicio.html#lancamentos">Lançamentos</a>
+          <a href="Inicio.html#promocoes">Promoções</a>
+          <a href="Carrinho.html">Carrinho</a>
+          <a href="Perfil.html">Perfil</a>
+        </nav>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 XP STORE. Todos os direitos reservados.</span>
+        <span>Desenvolvido por <strong>Agatha Patricio</strong>, <strong>Bernardo Ferreira</strong>, <strong>João Pena</strong> e <strong>Ryan Marques</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== DESCONECTAR CONTA =====
+    (function () {
+      if (!localStorage.getItem("xpstore_usuario_logado")) return;
+
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.id = "btn-desconectar";
+      botao.className = "logout-btn";
+      botao.textContent = "DESCONECTAR CONTA";
+      document.querySelector("main.page-shell").appendChild(botao);
+
+      botao.addEventListener("click", async () => {
+        botao.disabled = true;
+        // apaga só o "perfil ativo"; os dados de cada conta continuam salvos
+        localStorage.removeItem("xpstore_usuario_logado");
+        localStorage.removeItem("xp_perfil_custom_v2");
+        localStorage.removeItem("xp_perfil_custom_v1");
+        await new Promise((fim) => {
+          try {
+            const req = indexedDB.open("xp_store_perfil_db", 2);
+            req.onupgradeneeded = () => req.result.createObjectStore("perfil_state");
+            req.onsuccess = () => {
+              const tx = req.result.transaction("perfil_state", "readwrite");
+              tx.objectStore("perfil_state").delete("atual");
+              tx.oncomplete = tx.onerror = () => fim();
+            };
+            req.onerror = () => fim();
+          } catch {
+            fim();
+          }
+        });
+        window.location.href = "Inicio.html";
+      });
+    })();
+  </script>
+
+  <script>
+    // ===== CONTA NOVA COMEÇA ZERADA =====
+    (function () {
+      const usuario = localStorage.getItem("xpstore_usuario_logado") || "visitante";
+      let jogos = [];
+      try { jogos = JSON.parse(localStorage.getItem("xp_store_biblioteca_" + usuario) || "[]"); } catch {}
+      if (localStorage.getItem("xpstore_conta_demo") === usuario) return;
+
+      document.querySelector(".level-badge").textContent = "NÍVEL 1";
+      document.querySelector(".xp-labels strong").innerHTML = "0 / 3.000 XP <small>(0%)</small>";
+      document.querySelector(".xp-fill").style.width = "0%";
+      const valores = [jogos.length, 0, "0h", 0];
+      document.querySelectorAll(".stat-card strong").forEach((el, i) => { el.textContent = valores[i]; });
+
+      document.querySelectorAll(".achievement-card").forEach(el => el.remove());
+      const nomes = { all: "Todas (0)", complete: "Platinadas (0)", progress: "Em Progresso (0)" };
+      document.querySelectorAll(".filter-btn").forEach(b => { b.textContent = nomes[b.dataset.filter]; });
+      document.getElementById("toggle-conquistas").classList.add("is-vazio");
+      document.getElementById("achievements-grid").innerHTML = "<p>Nenhuma conquista ainda. Jogue para desbloquear!</p>";
+    })();
+  </script>
+
+  <script>
+    // ===== FILTROS E VER MAIS CONQUISTAS =====
+    const btnVerMais = document.getElementById("toggle-conquistas");
+    const allCards = document.querySelectorAll(".achievement-card");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    let aberto = false;
+    let filtroAtual = "all";
+
+    function atualizarConquistas() {
+      allCards.forEach(card => {
+        const status = card.dataset.status;
+        const isExtra = card.classList.contains("is-extra");
+
+        if (filtroAtual !== "all") {
+          card.hidden = status !== filtroAtual;
+        } else {
+          card.hidden = isExtra && !aberto;
+        }
+      });
+
+      btnVerMais.style.display = filtroAtual === "all" ? "block" : "none";
+      btnVerMais.textContent = aberto ? "VER MENOS CONQUISTAS" : "VER MAIS CONQUISTAS";
+      btnVerMais.setAttribute("aria-expanded", String(aberto));
+    }
+
+    btnVerMais.addEventListener("click", () => {
+      aberto = !aberto;
+      atualizarConquistas();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        filtroAtual = btn.dataset.filter;
+        atualizarConquistas();
+      });
+    });
+
+    // ===== HEADER AO ROLAR =====
+    const headerInner = document.querySelector(".header-inner");
+    if (headerInner) {
+      window.addEventListener("scroll", () => {
+        headerInner.classList.toggle("is-scrolled", window.scrollY > 30);
+      }, { passive: true });
+    }
+
+    // ===== ARMAZENAMENTO (INDEXEDDB + LOCALSTORAGE POR CONTA) =====
+    const DB_NAME = "xp_store_perfil_db";
+    const DB_VERSION = 2;
+    const STORE_NAME = "perfil_state";
+    const STORAGE_KEY = "xp_perfil_custom_v2";
+    const USER_KEY = "xpstore_usuario_logado";
+
+    const DEFAULT_STATE = {
+      nome: "NOME DA PESSOA",
+      titulo: "CAÇADOR DE PLATINAS",
+      bio: "Explorador de mundos sombrios, caçador de platinas e entusiasta de RPGs de ação.",
+      avatar: "",
+      banner: "",
+      accentColor: "#3b6ea5",
+      bgColor: "#070b10",
+      pageBgImage: "",
+      bgOverlay: 55
+    };
+
+    function getChaveContaAtual() {
+      try {
+        const email = (localStorage.getItem(USER_KEY) || "").trim().toLowerCase();
+        return email ? "conta_" + email : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function abrirDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB indisponível"));
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function salvarNoBanco(dados) {
+      const chaveConta = getChaveContaAtual();
+
+      try {
+        const db = await abrirDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.put(dados, "atual");
+          if (chaveConta) store.put(dados, chaveConta);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        // Fallback para localStorage
+      }
+
+      const resumoLeve = {
+        nome: dados.nome,
+        titulo: dados.titulo,
+        bio: dados.bio,
+        avatar: dados.avatar && !dados.avatar.startsWith("data:") ? dados.avatar : "",
+        accentColor: dados.accentColor,
+        bgColor: dados.bgColor,
+        bgOverlay: dados.bgOverlay
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+        if (chaveConta) localStorage.setItem("xpstore_" + chaveConta, JSON.stringify(dados));
+      } catch {
+        // Guarda pelo menos as cores e textos no localStorage para sincronizar instantaneamente nas outras abas
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(resumoLeve));
+          if (chaveConta) localStorage.setItem("xpstore_" + chaveConta, JSON.stringify(resumoLeve));
+        } catch {}
+      }
+    }
+
+    async function lerDoBanco() {
+      const chaveConta = getChaveContaAtual();
+
+      // 1. Tenta ler a conta logada no IndexedDB
+      if (chaveConta) {
+        try {
+          const db = await abrirDB();
+          const salvoConta = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).get(chaveConta);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (salvoConta) return { ...DEFAULT_STATE, ...salvoConta };
+        } catch {}
+
+        // 2. Fallback da conta logada no localStorage antes de cair no "atual" genérico
+        try {
+          const rawConta = localStorage.getItem("xpstore_" + chaveConta);
+          if (rawConta) return { ...DEFAULT_STATE, ...JSON.parse(rawConta) };
+        } catch {}
+        // Conta logada sem dados próprios começa com o perfil padrão
+        // (nunca herda foto/banner/fundo da conta anterior)
+        return { ...DEFAULT_STATE };
+      }
+
+      // 3. Fallback geral ("atual" no IndexedDB) — só para quem não está logado
+      try {
+        const db = await abrirDB();
+        const salvo = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get("atual");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (salvo) return { ...DEFAULT_STATE, ...salvo };
+      } catch {}
+
+      // 4. Fallback geral no localStorage
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("xp_perfil_custom_v1");
+        if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+      } catch {}
+
+      return { ...DEFAULT_STATE };
+    }
+
+    let estadoAtual = { ...DEFAULT_STATE };
+    let rascunho = { ...estadoAtual };
+
+    // Utilitários de cor
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function clarearHex(hex, fator = 0.35) {
+      const { r, g, b } = hexToRgb(hex);
+      const nr = Math.min(255, Math.round(r + (255 - r) * fator));
+      const ng = Math.min(255, Math.round(g + (255 - g) * fator));
+      const nb = Math.min(255, Math.round(b + (255 - b) * fator));
+      return "#" + [nr, ng, nb].map(v => v.toString(16).padStart(2, "0")).join("");
+    }
+
+    function escurecerHex(hex, fator = 0.25) {
+      const { r, g, b } = hexToRgb(hex);
+      const nr = Math.max(0, Math.round(r * (1 - fator)));
+      const ng = Math.max(0, Math.round(g * (1 - fator)));
+      const nb = Math.max(0, Math.round(b * (1 - fator)));
+      return "#" + [nr, ng, nb].map(v => v.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Otimizar imagens enviadas sem perder nitidez
+    function processarImagem(file, maxWidth, maxHeight, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        if (!file.type || !file.type.startsWith("image/") || file.type === "image/svg+xml") {
+          reject(new Error("Escolha um arquivo de imagem (JPG, PNG, WEBP ou GIF)."));
+          return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+          reject(new Error("A imagem é grande demais. Use um arquivo de até 10 MB."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            // PNG mantém a transparência; os demais viram JPEG (menor)
+            resolve(file.type === "image/png" ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Não foi possível ler essa imagem. Tente outro arquivo."));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Não foi possível ler o arquivo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Versão segura: avisa o usuário em vez de falhar em silêncio
+    async function processarImagemSegura(file, w, h, q) {
+      try {
+        return await processarImagem(file, w, h, q);
+      } catch (err) {
+        alert(err && err.message ? err.message : "Não foi possível usar essa imagem.");
+        return null;
+      }
+    }
+
+    // Elementos do DOM
+    const nomeEl = document.getElementById("profile-name");
+    const tituloEl = document.getElementById("profile-title-tag");
+    const bioEl = document.getElementById("profile-bio");
+    const avatarBox = document.getElementById("profile-avatar-box");
+    const avatarImg = document.getElementById("profile-avatar-img");
+    const heroBackdrop = document.getElementById("hero-backdrop");
+
+    function aplicarVisual(dados) {
+      nomeEl.textContent = dados.nome;
+      tituloEl.textContent = dados.titulo;
+      bioEl.textContent = dados.bio;
+
+      // Avatar (principal e miniatura no botão CONTA)
+      const navAvatar = document.querySelector(".profile-icon img");
+      if (dados.avatar) {
+        avatarImg.src = dados.avatar;
+        avatarBox.classList.add("has-custom-avatar");
+        if (navAvatar) {
+          navAvatar.src = dados.avatar;
+          navAvatar.style.setProperty("filter", "none", "important");
+          navAvatar.style.setProperty("border-radius", "50%", "important");
+          navAvatar.style.setProperty("object-fit", "cover", "important");
+        }
+      } else {
+        avatarImg.src = "SVG/Perfil.svg";
+        avatarBox.classList.remove("has-custom-avatar");
+        if (navAvatar) {
+          navAvatar.src = "SVG/Perfil.svg";
+          navAvatar.style.removeProperty("filter");
+          navAvatar.style.removeProperty("border-radius");
+          navAvatar.style.removeProperty("object-fit");
+        }
+      }
+
+      // Banner do Hero (agora visível em alta nitidez)
+      if (dados.banner) {
+        if (dados.banner.startsWith("linear-gradient")) {
+          heroBackdrop.style.backgroundImage = dados.banner;
+        } else {
+          heroBackdrop.style.backgroundImage = `url("${dados.banner}")`;
+        }
+        heroBackdrop.classList.add("has-custom-banner");
+      } else {
+        heroBackdrop.style.backgroundImage = "url('Assets/banner-generos.jpeg')";
+        heroBackdrop.classList.remove("has-custom-banner");
+      }
+
+      // Cor de destaque
+      const accent = dados.accentColor || "#3b6ea5";
+      const accentLight = clarearHex(accent, 0.36);
+      const lineStrong = escurecerHex(accent, 0.22);
+      const { r, g, b } = hexToRgb(accent);
+      const lightRgb = hexToRgb(accentLight);
+
+      const root = document.documentElement;
+      root.style.setProperty("--accent", accent);
+      root.style.setProperty("--accent-light", accentLight);
+      root.style.setProperty("--neon", accentLight);
+      root.style.setProperty("--line-strong", lineStrong);
+      root.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+      root.style.setProperty("--accent-light-rgb", `${lightRgb.r}, ${lightRgb.g}, ${lightRgb.b}`);
+
+      // Fundo do perfil (mantém a imagem de fundo escolhida com camada escura + brilho da cor)
+      const rawBg = (dados.bgColor || "#070b10").toLowerCase();
+      const baseRgb = hexToRgb(rawBg === "#070b10" ? "#05070a" : rawBg);
+      const pesoAccent = rawBg === "#070b10" ? 0.07 : 0.05;
+      const bg = "#" + [
+        Math.round(baseRgb.r * (1 - pesoAccent) + r * pesoAccent),
+        Math.round(baseRgb.g * (1 - pesoAccent) + g * pesoAccent),
+        Math.round(baseRgb.b * (1 - pesoAccent) + b * pesoAccent)
+      ].map(v => v.toString(16).padStart(2, "0")).join("");
+
+      root.style.setProperty("--bg", bg);
+      document.body.style.setProperty("background-color", bg, "important");
+
+      if (dados.pageBgImage) {
+        const overlayAlpha = Math.min(0.95, Math.max(0.15, (dados.bgOverlay ?? 55) / 100));
+        const overlayBottom = Math.min(0.97, overlayAlpha + 0.12);
+        document.body.style.setProperty(
+          "background-image",
+          `linear-gradient(rgba(5, 7, 10, ${overlayAlpha.toFixed(2)}), rgba(5, 7, 10, ${overlayBottom.toFixed(2)})), url("${dados.pageBgImage}")`,
+          "important"
+        );
+        document.body.style.setProperty("background-size", "cover", "important");
+        document.body.style.setProperty("background-position", "center", "important");
+        document.body.style.setProperty("background-attachment", "fixed", "important");
+      } else {
+        document.body.style.setProperty(
+          "background-image",
+          `linear-gradient(rgba(5, 7, 10, 0.72), rgba(5, 7, 10, 0.86)), ` +
+          `radial-gradient(circle at 50% 0%, rgba(${r}, ${g}, ${b}, 0.16) 0%, transparent 65%)`,
+          "important"
+        );
+      }
+    }
+
+    lerDoBanco().then(dados => {
+      estadoAtual = dados;
+      rascunho = { ...dados };
+      aplicarVisual(estadoAtual);
+    });
+
+    // ===== CONTROLES DO MODAL =====
+    const btnEditar = document.getElementById("btn-editar");
+    const modal = document.getElementById("edit-modal");
+    const btnFecharModal = document.getElementById("btn-fechar-modal");
+    const btnCancelarModal = document.getElementById("btn-cancelar-modal");
+    const btnRestaurarTudo = document.getElementById("btn-restaurar-tudo");
+    const formEditar = document.getElementById("edit-profile-form");
+
+    const modalTabs = document.querySelectorAll(".modal-tab");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    const inputNome = document.getElementById("input-nome");
+    const inputTitulo = document.getElementById("input-titulo");
+    const inputBio = document.getElementById("input-bio");
+
+    const previewAvatarBox = document.getElementById("preview-avatar-box");
+    const previewAvatarImg = document.getElementById("preview-avatar-img");
+    const inputAvatarFile = document.getElementById("input-avatar-file");
+    const inputAvatarUrl = document.getElementById("input-avatar-url");
+    const btnRemoverAvatar = document.getElementById("btn-remover-avatar");
+
+    const previewBannerBox = document.getElementById("preview-banner-box");
+    const inputBannerFile = document.getElementById("input-banner-file");
+    const inputBannerUrl = document.getElementById("input-banner-url");
+    const btnRemoverBanner = document.getElementById("btn-remover-banner");
+    const presetBannerBtns = document.querySelectorAll(".preset-thumb-btn");
+
+    const accentSwatches = document.querySelectorAll("#accent-swatches .color-swatch");
+    const inputAccentColor = document.getElementById("input-accent-color");
+
+    const bgSwatches = document.querySelectorAll("#bg-swatches .color-swatch");
+    const inputBgColor = document.getElementById("input-bg-color");
+
+    const previewPageBgBox = document.getElementById("preview-pagebg-box");
+    const inputPageBgFile = document.getElementById("input-pagebg-file");
+    const inputPageBgUrl = document.getElementById("input-pagebg-url");
+    const btnRemoverPageBg = document.getElementById("btn-remover-pagebg");
+    const inputBgOverlay = document.getElementById("input-bg-overlay");
+    const overlayValueLabel = document.getElementById("overlay-value-label");
+
+    function atualizarPreviewsModal() {
+      // Avatar preview
+      if (rascunho.avatar) {
+        previewAvatarImg.src = rascunho.avatar;
+        previewAvatarBox.classList.add("has-custom");
+        inputAvatarUrl.value = rascunho.avatar.startsWith("http") ? rascunho.avatar : "";
+      } else {
+        previewAvatarImg.src = "SVG/Perfil.svg";
+        previewAvatarBox.classList.remove("has-custom");
+        inputAvatarUrl.value = "";
+      }
+
+      // Banner preview
+      if (rascunho.banner) {
+        if (rascunho.banner.startsWith("linear-gradient")) {
+          previewBannerBox.style.backgroundImage = rascunho.banner;
+          inputBannerUrl.value = "";
+        } else {
+          previewBannerBox.style.backgroundImage = `url("${rascunho.banner}")`;
+          inputBannerUrl.value = rascunho.banner.startsWith("http") ? rascunho.banner : "";
+        }
+        previewBannerBox.textContent = "";
+      } else {
+        previewBannerBox.style.backgroundImage = "url('Assets/banner-generos.jpeg')";
+        previewBannerBox.textContent = "CLIQUE PARA ENVIAR BANNER";
+        inputBannerUrl.value = "";
+      }
+
+      // Fundo da página preview
+      if (rascunho.pageBgImage) {
+        previewPageBgBox.style.backgroundImage = `url("${rascunho.pageBgImage}")`;
+        previewPageBgBox.textContent = "";
+        inputPageBgUrl.value = rascunho.pageBgImage.startsWith("http") ? rascunho.pageBgImage : "";
+      } else {
+        previewPageBgBox.style.backgroundImage = "none";
+        previewPageBgBox.style.backgroundColor = rascunho.bgColor;
+        previewPageBgBox.textContent = "CLIQUE PARA ENVIAR FUNDO";
+        inputPageBgUrl.value = "";
+      }
+
+      // Swatches ativos
+      accentSwatches.forEach(btn => {
+        btn.classList.toggle("is-selected", btn.dataset.accent.toLowerCase() === rascunho.accentColor.toLowerCase());
+      });
+      inputAccentColor.value = rascunho.accentColor;
+
+      bgSwatches.forEach(btn => {
+        btn.classList.toggle("is-selected", btn.dataset.bg.toLowerCase() === rascunho.bgColor.toLowerCase());
+      });
+      inputBgColor.value = rascunho.bgColor;
+      inputBgOverlay.value = rascunho.bgOverlay;
+      overlayValueLabel.textContent = `${rascunho.bgOverlay}%`;
+    }
+
+    function ativarAba(tabId) {
+      modalTabs.forEach(t => {
+        const ativa = t.dataset.tab === tabId;
+        t.classList.toggle("is-active", ativa);
+        t.setAttribute("aria-selected", String(ativa));
+        t.setAttribute("aria-controls", t.dataset.tab);
+      });
+      tabPanels.forEach(p => { p.hidden = p.id !== tabId; p.setAttribute("role", "tabpanel"); });
+    }
+
+    modalTabs.forEach(tab => {
+      tab.addEventListener("click", () => ativarAba(tab.dataset.tab));
+    });
+
+    function abrirModal(abaInicial = "tab-imagens") {
+      rascunho = { ...estadoAtual };
+      inputNome.value = rascunho.nome;
+      inputTitulo.value = rascunho.titulo;
+      inputBio.value = rascunho.bio;
+      ativarAba(abaInicial);
+      atualizarPreviewsModal();
+      modal.hidden = false;
+    }
+
+    function fecharModal(reverter = true) {
+      if (reverter) {
+        aplicarVisual(estadoAtual);
+      }
+      modal.hidden = true;
+    }
+
+    btnEditar.addEventListener("click", () => abrirModal("tab-imagens"));
+    avatarBox.addEventListener("click", () => abrirModal("tab-imagens"));
+    btnFecharModal.addEventListener("click", () => fecharModal(true));
+    btnCancelarModal.addEventListener("click", () => fecharModal(true));
+
+    // Clicar diretamente nos quadros de pré-visualização abre o seletor de arquivo
+    previewAvatarBox.addEventListener("click", () => inputAvatarFile.click());
+    previewBannerBox.addEventListener("click", () => inputBannerFile.click());
+    previewPageBgBox.addEventListener("click", () => inputPageBgFile.click());
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) fecharModal(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) fecharModal(true);
+    });
+
+    // Avatar: Upload & URL
+    inputAvatarFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const novo = await processarImagemSegura(file, 420, 420, 0.9);
+      e.target.value = "";
+      if (!novo) return;
+      rascunho.avatar = novo;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    inputAvatarUrl.addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      rascunho.avatar = url;
+      if (url) {
+        previewAvatarImg.src = url;
+        previewAvatarBox.classList.add("has-custom");
+      } else {
+        previewAvatarImg.src = "SVG/Perfil.svg";
+        previewAvatarBox.classList.remove("has-custom");
+      }
+      aplicarVisual(rascunho);
+    });
+
+    btnRemoverAvatar.addEventListener("click", () => {
+      rascunho.avatar = "";
+      inputAvatarFile.value = "";
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    // Banner: Upload, URL & Presets
+    inputBannerFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const novo = await processarImagemSegura(file, 1440, 520, 0.88);
+      e.target.value = "";
+      if (!novo) return;
+      rascunho.banner = novo;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    inputBannerUrl.addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      rascunho.banner = url;
+      if (url) {
+        previewBannerBox.style.backgroundImage = `url("${url}")`;
+        previewBannerBox.textContent = "";
+      } else {
+        previewBannerBox.style.backgroundImage = "url('Assets/banner-generos.jpeg')";
+        previewBannerBox.textContent = "CLIQUE PARA ENVIAR BANNER";
+      }
+      aplicarVisual(rascunho);
+    });
+
+    btnRemoverBanner.addEventListener("click", () => {
+      rascunho.banner = "";
+      inputBannerFile.value = "";
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    presetBannerBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        rascunho.banner = btn.dataset.banner === "Assets/banner-generos.jpeg" ? "" : btn.dataset.banner;
+        atualizarPreviewsModal();
+        aplicarVisual(rascunho);
+      });
+    });
+
+    // Cores
+    accentSwatches.forEach(btn => {
+      btn.addEventListener("click", () => {
+        rascunho.accentColor = btn.dataset.accent;
+        atualizarPreviewsModal();
+        aplicarVisual(rascunho);
+      });
+    });
+
+    inputAccentColor.addEventListener("input", (e) => {
+      rascunho.accentColor = e.target.value;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    bgSwatches.forEach(btn => {
+      btn.addEventListener("click", () => {
+        rascunho.bgColor = btn.dataset.bg;
+        atualizarPreviewsModal();
+        aplicarVisual(rascunho);
+      });
+    });
+
+    inputBgColor.addEventListener("input", (e) => {
+      rascunho.bgColor = e.target.value;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    // Fundo da Página: Upload & URL
+    inputPageBgFile.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const novo = await processarImagemSegura(file, 1920, 1080, 0.85);
+      e.target.value = "";
+      if (!novo) return;
+      rascunho.pageBgImage = novo;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    inputPageBgUrl.addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      rascunho.pageBgImage = url;
+      if (url) {
+        previewPageBgBox.style.backgroundImage = `url("${url}")`;
+        previewPageBgBox.textContent = "";
+      } else {
+        previewPageBgBox.style.backgroundImage = "none";
+        previewPageBgBox.style.backgroundColor = rascunho.bgColor;
+        previewPageBgBox.textContent = "CLIQUE PARA ENVIAR FUNDO";
+      }
+      aplicarVisual(rascunho);
+    });
+
+    btnRemoverPageBg.addEventListener("click", () => {
+      rascunho.pageBgImage = "";
+      inputPageBgFile.value = "";
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    inputBgOverlay.addEventListener("input", (e) => {
+      rascunho.bgOverlay = Number(e.target.value);
+      overlayValueLabel.textContent = `${rascunho.bgOverlay}%`;
+      aplicarVisual(rascunho);
+    });
+
+    btnRestaurarTudo.addEventListener("click", () => {
+      rascunho = { ...DEFAULT_STATE };
+      inputNome.value = rascunho.nome;
+      inputTitulo.value = rascunho.titulo;
+      inputBio.value = rascunho.bio;
+      atualizarPreviewsModal();
+      aplicarVisual(rascunho);
+    });
+
+    formEditar.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      rascunho.nome = inputNome.value.trim() || DEFAULT_STATE.nome;
+      rascunho.titulo = (inputTitulo.value.trim() || DEFAULT_STATE.titulo).toUpperCase();
+      rascunho.bio = inputBio.value.trim() || DEFAULT_STATE.bio;
+
+      estadoAtual = { ...rascunho };
+      await salvarNoBanco(estadoAtual);
+      aplicarVisual(estadoAtual);
+      fecharModal(false);
+    });
+  </script>
+
+</body>
+</html>

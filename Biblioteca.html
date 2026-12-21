@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if (!localStorage.getItem("xpstore_usuario_logado")) location.replace("Index.html");</script>
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Acesse seus jogos comprados, gerencie sua lista de desejos e descubra novos títulos na XP Store.">
+  <title>BIBLIOTECA | XP STORE</title>
+  <link rel="stylesheet" href="fontes.css">
+  <link rel="stylesheet" href="Biblioteca.css">
+  <link rel="icon" type="image/png" href="Assets/logo.png">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner" id="header-inner">
+      <a href="Inicio.html" class="brand"aria-label="XP Store — início">
+        <img src="Assets/logo.png" alt="Logo XP STORE">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="Biblioteca.html" class="nav-icon is-active"aria-label="Biblioteca" title="Biblioteca">
+          <img src="SVG/Livro.svg" alt="Biblioteca">
+        </a>
+        <a href="Carrinho.html" class="nav-icon"aria-label="Carrinho" title="Carrinho">
+          <img src="SVG/Carrinho.svg" alt="Carrinho">
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <a href="Perfil.html" class="nav-icon profile-icon"aria-label="Conta" title="Conta">
+          <img src="SVG/Perfil.svg" alt="Perfil">
+          <span class="account-label">CONTA</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="linha-led"></div>
+
+  <main class="page-shell">
+    <!-- CABEÇALHO DA PÁGINA -->
+    <div class="page-header">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A SUA COLEÇÃO DIGITAL</p>
+          <h1>Biblioteca</h1>
+        </div>
+        <span class="heading-rule" aria-hidden="true"></span>
+      </div>
+
+      <!-- BARRA DE FILTROS E PESQUISA -->
+      <div class="library-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar os seus jogos">
+          <button class="filter-tab is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+            Todos <span class="tab-count" id="count-all">4</span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="installed" role="tab" aria-selected="false">
+            Instalados <span class="tab-count" id="count-installed">2</span>
+          </button>
+          <button class="filter-tab" type="button" data-filter="not-installed" role="tab" aria-selected="false">
+            Não instalados <span class="tab-count" id="count-not-installed">2</span>
+          </button>
+        </div>
+
+        <label class="search-box">
+          <span class="sr-only">Pesquisar jogos na biblioteca</span>
+          <input type="search" id="library-search" placeholder="Pesquisar jogo ou criador...">
+        </label>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL EM 2 COLUNAS -->
+    <div class="library-layout">
+      <!-- COLUNA ESQUERDA: SEUS JOGOS -->
+      <section class="owned-section" aria-labelledby="owned-games-title">
+        <div class="subsection-header">
+          <h2 id="owned-games-title">Seus Jogos</h2>
+          <span class="subsection-badge" id="owned-visible-badge">4 jogos</span>
+        </div>
+
+        <div class="owned-list" id="owned-list">
+          <article class="owned-card" data-status="installed" data-title="em busca do princeso" data-dev="equipe xp store">
+            <a href="JogosHTML/EmBuscaDoPrinceso.html" class="owned-cover" aria-label="Ver detalhes de Em Busca do Princeso">
+              <img style="object-fit: contain" src="Assets/GamesImages/capa-inicial.png" alt="Capa de Em Busca do Princeso">
+            </a>
+
+            <div class="owned-info">
+              <div class="owned-top">
+                <a href="JogosHTML/EmBuscaDoPrinceso.html" class="owned-title">EM BUSCA DO PRINCESO!</a>
+                <span class="status-pill is-installed">Instalado</span>
+              </div>
+
+              <p class="owned-dev">Desenvolvido por <strong>Equipe XP Store</strong></p>
+
+              <div class="owned-tags">
+                <span>RPG de Turno</span>
+                <span>Fantasia</span>
+              </div>
+
+              <p class="owned-meta">42h jogadas <span>•</span> Último acesso: ontem</p>
+            </div>
+
+            <div class="owned-actions">
+              <button class="btn-game btn-play" type="button" data-action="play">JOGAR</button>
+              <a href="JogosHTML/EmBuscaDoPrinceso.html" class="btn-details">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="owned-card" data-status="not-installed" data-title="cyberpunk 2077" data-dev="cd projekt red">
+            <a href="JogosHTML/2077.html" class="owned-cover" aria-label="Ver detalhes de Cyberpunk 2077">
+              <img src="Assets/Jogos/2077/capa.webp" alt="Capa de Cyberpunk 2077">
+            </a>
+
+            <div class="owned-info">
+              <div class="owned-top">
+                <a href="JogosHTML/2077.html" class="owned-title">CYBERPUNK 2077</a>
+                <span class="status-pill is-pending">Não instalado</span>
+              </div>
+
+              <p class="owned-dev">Desenvolvido por <strong>CD Projekt Red</strong></p>
+
+              <div class="owned-tags">
+                <span>RPG</span>
+                <span>Mundo Aberto</span>
+              </div>
+
+              <p class="owned-meta">Tamanho do download: 68 GB</p>
+            </div>
+
+            <div class="owned-actions">
+              <button class="btn-game btn-install" type="button" data-action="install">INSTALAR</button>
+              <a href="JogosHTML/2077.html" class="btn-details">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="owned-card" data-status="installed" data-title="hollow knight" data-dev="team cherry">
+            <a href="JogosHTML/HollowKnight.html" class="owned-cover" aria-label="Ver detalhes de Hollow Knight">
+              <img src="Assets/Jogos/HollowKnight/capa.webp" alt="Capa de Hollow Knight">
+            </a>
+
+            <div class="owned-info">
+              <div class="owned-top">
+                <a href="JogosHTML/HollowKnight.html" class="owned-title">HOLLOW KNIGHT</a>
+                <span class="status-pill is-installed">Instalado</span>
+              </div>
+
+              <p class="owned-dev">Desenvolvido por <strong>Team Cherry</strong></p>
+
+              <div class="owned-tags">
+                <span>Plataforma</span>
+                <span>Metroidvania</span>
+              </div>
+
+              <p class="owned-meta">19h jogadas <span>•</span> Último acesso: há 3 dias</p>
+            </div>
+
+            <div class="owned-actions">
+              <button class="btn-game btn-play" type="button" data-action="play">JOGAR</button>
+              <a href="JogosHTML/HollowKnight.html" class="btn-details">Ver detalhes</a>
+            </div>
+          </article>
+
+          <article class="owned-card" data-status="not-installed" data-title="truco mineiro" data-dev="miguel">
+            <a href="JogosHTML/TrucoMineiro.html" class="owned-cover" aria-label="Ver detalhes de Truco Mineiro">
+              <img src="Assets/GamesImages/capa-truco.webp" alt="Capa de Truco Mineiro">
+            </a>
+
+            <div class="owned-info">
+              <div class="owned-top">
+                <a href="JogosHTML/TrucoMineiro.html" class="owned-title">TRUCO MINEIRO</a>
+                <span class="status-pill is-pending">Não instalado</span>
+              </div>
+
+              <p class="owned-dev">Desenvolvido por <strong>Miguel</strong></p>
+
+              <div class="owned-tags">
+                <span>Cartas</span>
+                <span>Sorte</span>
+              </div>
+
+              <p class="owned-meta">Tamanho do download: 1,2 GB</p>
+            </div>
+
+            <div class="owned-actions">
+              <button class="btn-game btn-install" type="button" data-action="install">INSTALAR</button>
+              <a href="JogosHTML/TrucoMineiro.html" class="btn-details">Ver detalhes</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="owned-empty" hidden>
+          <p>Nenhum jogo encontrado com esse filtro.</p>
+          <button type="button" class="btn-reset" id="btn-reset-filters">Limpar filtros</button>
+        </div>
+      </section>
+
+      <!-- COLUNA DIREITA: LISTA DE DESEJOS -->
+      <aside class="wishlist-section" aria-labelledby="wishlist-title">
+        <div class="subsection-header">
+          <h2 id="wishlist-title">Lista de Desejos</h2>
+          <span class="subsection-badge" id="wishlist-badge">3 itens</span>
+        </div>
+
+        <div class="wishlist-list" id="wishlist-list">
+          <article class="wishlist-card">
+            <div class="wishlist-main">
+              <a href="JogosHTML/BlackMythWukong.html" class="wishlist-cover" aria-label="Ver detalhes de Black Myth: Wukong">
+                <img src="Assets/Jogos/BlackMythWukong/capa.webp" alt="Capa de Black Myth: Wukong">
+              </a>
+
+              <div class="wishlist-info">
+                <a href="JogosHTML/BlackMythWukong.html" class="wishlist-title">BLACK MYTH: WUKONG</a>
+                <p class="wishlist-dev">Game Science</p>
+                <div class="wishlist-price-row">
+                  <span class="wishlist-price">R$ 229,99</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wishlist-footer">
+              <a href="Carrinho.html" class="btn-wishlist-cart">
+                <img src="SVG/Carrinho.svg" alt="">
+                <span>Adicionar ao carrinho</span>
+              </a>
+              <button class="btn-wishlist-remove" type="button" title="Remover da lista de desejos" aria-label="Remover Black Myth: Wukong">✕</button>
+            </div>
+          </article>
+
+          <article class="wishlist-card">
+            <div class="wishlist-main">
+              <a href="JogosHTML/Darksouls3.html" class="wishlist-cover" aria-label="Ver detalhes de Dark Souls III">
+                <img src="Assets/Jogos/Darksouls3/capa.webp" alt="Capa de Dark Souls III">
+              </a>
+
+              <div class="wishlist-info">
+                <a href="JogosHTML/Darksouls3.html" class="wishlist-title">DARK SOULS III</a>
+                <p class="wishlist-dev">FromSoftware</p>
+                <div class="wishlist-price-row">
+                  <span class="wishlist-discount">-50%</span>
+                  <span class="wishlist-old-price">R$ 229,90</span>
+                  <span class="wishlist-price">R$ 114,95</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wishlist-footer">
+              <a href="Carrinho.html" class="btn-wishlist-cart">
+                <img src="SVG/Carrinho.svg" alt="">
+                <span>Adicionar ao carrinho</span>
+              </a>
+              <button class="btn-wishlist-remove" type="button" title="Remover da lista de desejos" aria-label="Remover Dark Souls III">✕</button>
+            </div>
+          </article>
+
+          <article class="wishlist-card">
+            <div class="wishlist-main">
+              <a href="JogosHTML/Valley.html" class="wishlist-cover" aria-label="Ver detalhes de Valley of Echoes">
+                <img src="Assets/GamesImages/valley-of-echoes-capa.webp" alt="Capa de Valley of Echoes">
+              </a>
+
+              <div class="wishlist-info">
+                <a href="JogosHTML/Valley.html" class="wishlist-title">VALLEY OF ECHOES</a>
+                <p class="wishlist-dev">Alunos SENAI</p>
+                <div class="wishlist-price-row">
+                  <span class="wishlist-discount">-40%</span>
+                  <span class="wishlist-old-price">R$ 249,90</span>
+                  <span class="wishlist-price">R$ 149,94</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wishlist-footer">
+              <a href="Carrinho.html" class="btn-wishlist-cart">
+                <img src="SVG/Carrinho.svg" alt="">
+                <span>Adicionar ao carrinho</span>
+              </a>
+              <button class="btn-wishlist-remove" type="button" title="Remover da lista de desejos" aria-label="Remover Valley of Echoes">✕</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="wishlist-empty" hidden>
+          <p>A sua lista de desejos está vazia.</p>
+          <a href="JogosHTML/BlackMythWukong.html" class="btn-reset">Explorar loja</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SECÇÃO INFERIOR: DESCOBRIR MAIS JOGOS -->
+    <section class="discover-banner" aria-labelledby="discover-title">
+      <div class="discover-content">
+        <p class="eyebrow">CATÁLOGO XP STORE</p>
+        <h2 id="discover-title">Descobrir mais jogos</h2>
+        <p>Acesse as opções de jogos disponíveis feitos pelos alunos do SENAI. A XP Store tem os jogos que você procura!</p>
+      </div>
+
+      <div class="discover-action">
+        <a href="Inicio.html" class="btn-descobrir">COMPRAR MAIS JOGOS</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="profile">
+    <div class="footer-container">
+      <div class="footer-topo">
+        <div class="footer-marca">
+          <img src="Assets/logo.png" alt="Logo XP STORE">
+          <div>
+            <span class="footer-titulo">XP STORE</span>
+            <p class="footer-slogan">O seu universo digital de jogos em alto contraste.</p>
+          </div>
+        </div>
+
+                <nav class="footer-links">
+          <a href="Inicio.html">Início</a>
+          <a href="Biblioteca.html">Biblioteca</a>
+          <a href="Inicio.html#lancamentos">Lançamentos</a>
+          <a href="Inicio.html#promocoes">Promoções</a>
+          <a href="Carrinho.html">Carrinho</a>
+          <a href="Perfil.html">Perfil</a>
+        </nav>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 XP STORE. Todos os direitos reservados.</span>
+        <span>Desenvolvido por <strong>Agatha Patricio</strong>, <strong>Bernardo Ferreira</strong>, <strong>João Pena</strong> e <strong>Ryan Marques</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HEADER AO ROLAR =====
+    const headerInner = document.getElementById("header-inner");
+    window.addEventListener("scroll", () => {
+      headerInner.classList.toggle("is-scrolled", window.scrollY > 30);
+    }, { passive: true });
+
+    // ===== FILTROS E PESQUISA DE SEUS JOGOS =====
+    const filterTabs = Array.from(document.querySelectorAll(".filter-tab"));
+    const searchInput = document.getElementById("library-search");
+    // Jogos comprados no carrinho (entram antes dos filtros e botões serem ligados)
+    const usuario = localStorage.getItem("xpstore_usuario_logado") || "visitante";
+    // Só a conta de apresentação traz jogos e desejos de exemplo
+    if (localStorage.getItem("xpstore_conta_demo") !== usuario) {
+      document.querySelectorAll(".owned-card, .wishlist-card").forEach(el => el.remove());
+      document.getElementById("wishlist-badge").textContent = "0 itens";
+      document.getElementById("wishlist-empty").hidden = false;
+    }
+
+    let comprados = [];
+    try {
+      const salvos = JSON.parse(localStorage.getItem("xp_store_biblioteca_" + usuario) || "[]");
+      // ignora dados corrompidos: só aceita lista de itens com título e página
+      comprados = Array.isArray(salvos) ? salvos.filter(j => j && j.titulo && j.pagina) : [];
+    } catch {}
+
+    const ownedList = document.getElementById("owned-list");
+    comprados.forEach(jogo => {
+      const titulo = jogo.titulo.toLowerCase().replace(/[!?.]+$/, "").trim();
+      if (ownedList.querySelector(`[data-title="${CSS.escape(titulo)}"]`)) return;
+
+      const card = document.createElement("article");
+      card.className = "owned-card";
+      card.dataset.status = "not-installed";
+      card.dataset.title = titulo;
+      card.dataset.dev = "";
+      card.innerHTML = `
+        <a class="owned-cover"><img alt=""></a>
+        <div class="owned-info">
+          <div class="owned-top">
+            <a class="owned-title"></a>
+            <span class="status-pill is-pending">Não instalado</span>
+          </div>
+          <p class="owned-meta">Comprado na XP Store</p>
+        </div>
+        <div class="owned-actions">
+          <button class="btn-game btn-install" type="button" data-action="install">INSTALAR</button>
+          <a class="btn-details">Ver detalhes</a>
+        </div>`;
+
+      const pagina = "JogosHTML/" + encodeURIComponent(jogo.pagina);
+      card.querySelectorAll("a").forEach(a => a.href = pagina);
+      card.querySelector(".owned-title").textContent = jogo.titulo;
+      const img = card.querySelector("img");
+      img.src = (jogo.imagem || "").replace(/^\.\.\//, "");
+      img.alt = "Capa de " + jogo.titulo;
+      ownedList.appendChild(card);
+    });
+
+    const DESEJOS_KEY = "xp_store_desejos_" + usuario;
+    const INSTALADOS_KEY = "xp_store_instalados_" + usuario;
+    const REMOVIDOS_KEY = "xp_store_desejos_removidos_" + usuario;
+    const CARRINHO_KEY = "xp_store_carrinho_" + usuario;
+    const lerLista = (chave) => {
+      try {
+        const lista = JSON.parse(localStorage.getItem(chave) || "[]");
+        return Array.isArray(lista) ? lista : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const listaDesejos = document.getElementById("wishlist-list");
+    lerLista(DESEJOS_KEY).forEach(jogo => {
+      if (!jogo || !jogo.titulo) return;
+      if (comprados.some(c => c.id === jogo.id)) return;
+      if ([...listaDesejos.querySelectorAll(".wishlist-title")]
+        .some(el => el.textContent.trim().toLowerCase() === String(jogo.titulo).trim().toLowerCase())) return;
+
+      const card = document.createElement("article");
+      card.className = "wishlist-card";
+      card.dataset.id = jogo.id;
+      card.innerHTML = `
+        <div class="wishlist-main">
+          <a class="wishlist-cover"><img alt=""></a>
+          <div class="wishlist-info">
+            <a class="wishlist-title"></a>
+            <p class="wishlist-dev"></p>
+            <div class="wishlist-price-row"><span class="wishlist-price"></span></div>
+          </div>
+        </div>
+        <div class="wishlist-footer">
+          <a href="Carrinho.html" class="btn-wishlist-cart">
+            <img src="SVG/Carrinho.svg" alt="">
+            <span>Adicionar ao carrinho</span>
+          </a>
+          <button class="btn-wishlist-remove" type="button" title="Remover da lista de desejos">✕</button>
+        </div>`;
+
+      const pagina = "JogosHTML/" + encodeURIComponent(jogo.pagina);
+      card.querySelector(".wishlist-cover").href = pagina;
+      card.querySelector(".wishlist-title").href = pagina;
+      card.querySelector(".wishlist-title").textContent = jogo.titulo;
+      card.querySelector(".wishlist-dev").textContent = jogo.dev || "";
+      card.querySelector(".wishlist-price").textContent = jogo.precoTexto;
+      const capa = card.querySelector(".wishlist-cover img");
+      capa.src = (jogo.imagem || "").replace(/^\.\.\//, "");
+      capa.alt = "Capa de " + jogo.titulo;
+      card.querySelector(".btn-wishlist-remove").setAttribute("aria-label", "Remover " + jogo.titulo);
+      listaDesejos.appendChild(card);
+    });
+
+    // "Adicionar ao carrinho" da lista de desejos grava o jogo antes de abrir o carrinho
+    listaDesejos.addEventListener("click", (e) => {
+      const link = e.target.closest(".btn-wishlist-cart");
+      if (!link) return;
+      const card = link.closest(".wishlist-card");
+      const titulo = card.querySelector(".wishlist-title");
+      const pagina = titulo.getAttribute("href").split("/").pop();
+      const id = pagina.replace(/\.html$/i, "");
+      const carrinho = lerLista(CARRINHO_KEY);
+      if (carrinho.some(j => j.id === id)) return;
+      const precoTexto = card.querySelector(".wishlist-price").textContent.trim();
+      carrinho.push({
+        id, pagina, precoTexto,
+        titulo: titulo.textContent.trim(),
+        preco: parseFloat(precoTexto.replace(/[^\d,]/g, "").replace(",", ".")) || 0,
+        imagem: card.querySelector(".wishlist-cover img").getAttribute("src")
+      });
+      try { localStorage.setItem(CARRINHO_KEY, JSON.stringify(carrinho)); } catch {}
+    });
+
+    const ownedCards = Array.from(document.querySelectorAll(".owned-card"));
+    const ownedEmpty = document.getElementById("owned-empty");
+    const ownedVisibleBadge = document.getElementById("owned-visible-badge");
+    const resetBtn = document.getElementById("btn-reset-filters");
+
+    let filtroAtual = "all";
+
+    function atualizarContadores() {
+      const total = ownedCards.length;
+      const instalados = ownedCards.filter(c => c.dataset.status === "installed").length;
+      const pendentes = total - instalados;
+
+      document.getElementById("count-all").textContent = total;
+      document.getElementById("count-installed").textContent = instalados;
+      document.getElementById("count-not-installed").textContent = pendentes;
+    }
+
+    function aplicarFiltros() {
+      const termo = searchInput.value.trim().toLowerCase();
+      let visiveis = 0;
+
+      ownedCards.forEach(card => {
+        const statusOk = filtroAtual === "all" || card.dataset.status === filtroAtual;
+        const buscaOk =
+          termo === "" ||
+          card.dataset.title.includes(termo) ||
+          card.dataset.dev.includes(termo);
+
+        const mostrar = statusOk && buscaOk;
+        card.hidden = !mostrar;
+        if (mostrar) visiveis++;
+      });
+
+      ownedEmpty.hidden = visiveis > 0;
+      ownedVisibleBadge.textContent = visiveis === 1 ? "1 jogo" : `${visiveis} jogos`;
+    }
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        filtroAtual = tab.dataset.filter;
+        filterTabs.forEach(t => {
+          const ativo = t === tab;
+          t.classList.toggle("is-active", ativo);
+          t.setAttribute("aria-selected", String(ativo));
+        });
+        aplicarFiltros();
+      });
+    });
+
+    searchInput.addEventListener("input", aplicarFiltros);
+
+    resetBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      filtroAtual = "all";
+      filterTabs.forEach(t => {
+        const ativo = t.dataset.filter === "all";
+        t.classList.toggle("is-active", ativo);
+        t.setAttribute("aria-selected", String(ativo));
+      });
+      aplicarFiltros();
+    });
+
+    // ===== AÇÕES JOGAR / INSTALAR =====
+    ownedCards.forEach(card => {
+      const btn = card.querySelector(".btn-game");
+      const pill = card.querySelector(".status-pill");
+      const meta = card.querySelector(".owned-meta");
+
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+
+        if (btn.dataset.action === "install") {
+          btn.disabled = true;
+          btn.textContent = "INSTALANDO...";
+
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.dataset.action = "play";
+            btn.classList.remove("btn-install");
+            btn.classList.add("btn-play");
+            btn.textContent = "JOGAR";
+
+            card.dataset.status = "installed";
+            pill.classList.remove("is-pending");
+            pill.classList.add("is-installed");
+            pill.textContent = "Instalado";
+            meta.innerHTML = "Pronto para jogar <span>•</span> Instalado agora";
+            salvarInstalado(card.dataset.title);
+
+            atualizarContadores();
+            aplicarFiltros();
+          }, 900);
+        } else {
+          btn.disabled = true;
+          btn.textContent = "INICIANDO...";
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = "JOGAR";
+          }, 1200);
+        }
+      });
+    });
+
+    // ===== REMOVER DA LISTA DE DESEJOS =====
+    const wishlistList = document.getElementById("wishlist-list");
+    const wishlistBadge = document.getElementById("wishlist-badge");
+    const wishlistEmpty = document.getElementById("wishlist-empty");
+
+    function atualizarWishlist() {
+      const itens = wishlistList.querySelectorAll(".wishlist-card").length;
+      wishlistBadge.textContent = itens === 1 ? "1 item" : `${itens} itens`;
+      wishlistEmpty.hidden = itens > 0;
+    }
+
+    wishlistList.addEventListener("click", (e) => {
+      const btnRemover = e.target.closest(".btn-wishlist-remove");
+      if (!btnRemover) return;
+
+      const card = btnRemover.closest(".wishlist-card");
+      if (card) {
+        if (card.dataset.id) {
+          try {
+            localStorage.setItem(DESEJOS_KEY, JSON.stringify(lerLista(DESEJOS_KEY).filter(j => j.id !== card.dataset.id)));
+          } catch {}
+        }
+        // cards de exemplo (sem id): guarda o título removido para não voltarem ao recarregar
+        const tituloCard = (card.querySelector(".wishlist-title")?.textContent || "").trim().toLowerCase();
+        if (tituloCard) guardarTexto(REMOVIDOS_KEY, tituloCard);
+        card.remove();
+        atualizarWishlist();
+      }
+    });
+
+    // ===== PERSISTÊNCIA: instalados e desejos removidos (por conta) =====
+    function lerSet(chave) {
+      try {
+        const v = JSON.parse(localStorage.getItem(chave) || "[]");
+        return new Set(Array.isArray(v) ? v : []);
+      } catch { return new Set(); }
+    }
+    function guardarTexto(chave, texto) {
+      const set = lerSet(chave); set.add(texto);
+      try { localStorage.setItem(chave, JSON.stringify([...set])); } catch {}
+    }
+    function salvarInstalado(titulo) { if (titulo) guardarTexto(INSTALADOS_KEY, titulo); }
+
+    // reaplica jogos instalados
+    const instalados = lerSet(INSTALADOS_KEY);
+    document.querySelectorAll(".owned-card").forEach(card => {
+      if (!instalados.has(card.dataset.title) || card.dataset.status === "installed") return;
+      const btn = card.querySelector(".btn-game");
+      const pill = card.querySelector(".status-pill");
+      const meta = card.querySelector(".owned-meta");
+      card.dataset.status = "installed";
+      if (btn) {
+        btn.dataset.action = "play";
+        btn.classList.remove("btn-install");
+        btn.classList.add("btn-play");
+        btn.textContent = "JOGAR";
+      }
+      if (pill) {
+        pill.classList.remove("is-pending");
+        pill.classList.add("is-installed");
+        pill.textContent = "Instalado";
+      }
+      if (meta) meta.innerHTML = "Pronto para jogar <span>•</span> Instalado";
+    });
+
+    // remove da tela os desejos de exemplo que o usuário já tirou
+    const removidos = lerSet(REMOVIDOS_KEY);
+    document.querySelectorAll(".wishlist-card").forEach(card => {
+      const t = (card.querySelector(".wishlist-title")?.textContent || "").trim().toLowerCase();
+      if (removidos.has(t)) card.remove();
+    });
+
+    atualizarContadores();
+    atualizarWishlist();
+    aplicarFiltros();
+  </script>
+
+<script src="tema-perfil.js"></script>
+</body>
+</html>

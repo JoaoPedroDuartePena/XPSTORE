@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Entre na sua conta XP Store ou crie seu cadastro para acessar sua biblioteca e ofertas exclusivas.">
+  <title>ENTRAR | XP STORE</title>
+  <link rel="stylesheet" href="fontes.css">
+  <link rel="stylesheet" href="Login.css">
+  <link rel="icon" type="image/png" href="Assets/logo.png">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="Inicio.html" class="brand" aria-label="XP Store — voltar ao início">
+        <img src="Assets/logo.png" alt="Logo XP STORE">
+      </a>
+    </div>
+  </header>
+  <div class="linha-led"></div>
+
+  <main class="auth-shell">
+    <div class="auth-card">
+      <!-- LADO ESQUERDO: PAINEL VISUAL DA LOJA -->
+      <aside class="auth-showcase" aria-hidden="true">
+        <div class="showcase-overlay">
+          <p class="eyebrow">PORTAL DO JOGADOR</p>
+          <h2 class="showcase-title">XP STORE</h2>
+          <p class="showcase-desc">
+            Acesse sua biblioteca digital, acompanhe promoções exclusivas e explore os jogos criados pelos alunos do SENAI.
+          </p>
+
+          <ul class="showcase-perks">
+            <li>Biblioteca sincronizada em todos os seus dispositivos</li>
+            <li>Descontos exclusivos e ofertas especiais da loja</li>
+            <li>Acesso direto aos lançamentos independentes do SENAI</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- LADO DIREITO: FORMULÁRIO DE LOGIN / CADASTRO -->
+      <section class="auth-panel" aria-labelledby="auth-heading">
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Modo de acesso">
+          <span class="tab-indicator" aria-hidden="true"></span>
+          <button class="auth-tab is-active" type="button" data-mode="login" role="tab" aria-selected="true">
+            Entrar
+          </button>
+          <button class="auth-tab" type="button" data-mode="register" role="tab" aria-selected="false">
+            Criar Conta
+          </button>
+        </div>
+
+        <div class="auth-header" id="auth-header">
+          <p class="eyebrow" id="auth-eyebrow">ACESSO À CONTA</p>
+          <h1 id="auth-heading">Bem-vindo de volta</h1>
+          <p class="auth-subtitle" id="auth-subtitle">
+            Insira suas credenciais para entrar na XP Store.
+          </p>
+        </div>
+
+        <form class="auth-form" id="auth-form" novalidate>
+          <!-- Campo extra apenas no modo Criar Conta (colapsável suave) -->
+          <div class="collapsible-field is-collapsed" id="group-username" aria-hidden="true">
+            <div class="collapsible-inner">
+              <div class="form-group">
+                <label for="username">Nome de usuário</label>
+                <input type="text" id="username" name="username" placeholder="Ex: JogadorXP" autocomplete="username" tabindex="-1">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="password">Senha</label>
+              <a href="#" class="forgot-link" id="forgot-link">Esqueceu a senha?</a>
+            </div>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="toggle-password" id="toggle-password" aria-label="Mostrar senha">
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmar senha apenas no modo Criar Conta (colapsável suave) -->
+          <div class="collapsible-field is-collapsed" id="group-confirm" aria-hidden="true">
+            <div class="collapsible-inner">
+              <div class="form-group">
+                <label for="confirm-password">Confirmar senha</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" autocomplete="new-password" tabindex="-1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Opções apenas no modo Entrar (colapsável suave) -->
+          <div class="collapsible-field" id="login-options" aria-hidden="false">
+            <div class="collapsible-inner">
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="remember-me" checked>
+                  <span>Manter sessão iniciada</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-feedback" id="form-feedback" role="alert" hidden></p>
+
+          <button type="submit" class="btn-submit" id="btn-submit">
+            ENTRAR NA CONTA
+          </button>
+        </form>
+
+        <div class="auth-footer-note" id="auth-footer-note">
+          <span id="switch-text">Ainda não tem conta?</span>
+          <button type="button" class="btn-switch-mode" id="btn-switch-mode">Cadastre-se agora</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="profile">
+    <div class="footer-container">
+      <div class="footer-topo">
+        <div class="footer-marca">
+          <img src="Assets/logo.png" alt="Logo XP STORE">
+          <div>
+            <span class="footer-titulo">XP STORE</span>
+            <p class="footer-slogan">O seu universo digital de jogos em alto contraste.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 XP STORE. Todos os direitos reservados.</span>
+        <span>Desenvolvido por <strong>Agatha Patricio</strong>, <strong>Bernardo Ferreira</strong>, <strong>João Pena</strong> e <strong>Ryan Marques</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DB_NAME = "xp_store_perfil_db";
+    const DB_VERSION = 2;
+    const STORE_NAME = "perfil_state";
+    const STORAGE_KEY = "xp_perfil_custom_v2";
+    const USER_KEY = "xpstore_usuario_logado";
+    const AUTH_KEY = "xpstore_contas_auth_v1";
+
+    const DEFAULT_PERFIL = {
+      nome: "NOME DA PESSOA",
+      titulo: "CAÇADOR DE PLATINAS",
+      bio: "Explorador de mundos sombrios, caçador de platinas e entusiasta de RPGs de ação.",
+      avatar: "",
+      banner: "",
+      accentColor: "#3b6ea5",
+      bgColor: "#070b10",
+      pageBgImage: "",
+      bgOverlay: 55
+    };
+
+    // Conta de apresentação: já vem com o perfil pronto (guardamos apenas hashes)
+    const CONTA_DEMO = {
+      emailHash: "2673bc28930cb0355208a6240ddf4cfca05b98c5c7a9c01c52c8a6d394db69fe",
+      loginHash: "sha256:8dbf4919b3634201ceb32fd806658fc736132c7a734488b37b3116acb4d75236",
+      perfil: {
+        nome: "Ryannk ツ",
+        titulo: "CAÇADOR DE PLATINAS",
+        bio: "Explorador de mundos sombrios, caçador de platinas e entusiasta de RPGs de ação.",
+        avatar: "Assets/PerfilRyan/Perfil.webp",
+        banner: "Assets/PerfilRyan/Banner.webp",
+        pageBgImage: "Assets/PerfilRyan/Fundo.png",
+        accentColor: "#ef4444"
+      }
+    };
+
+    async function ehEmailDemo(email) {
+      return (await hashSenha(email, "")) === "sha256:" + CONTA_DEMO.emailHash;
+    }
+
+    function abrirDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB indisponível"));
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function lerPerfilConta(email) {
+      const chaveConta = "conta_" + email;
+      try {
+        const db = await abrirDB();
+        const salvoDb = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get(chaveConta);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (salvoDb) return salvoDb;
+      } catch {}
+
+      try {
+        const raw = localStorage.getItem("xpstore_" + chaveConta);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+
+      return null;
+    }
+
+    async function salvarPerfilAtivoEConta(email, perfil) {
+      const chaveConta = "conta_" + email;
+      const dadosCompletos = { ...DEFAULT_PERFIL, ...perfil };
+
+      try {
+        const db = await abrirDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.put(dadosCompletos, "atual");
+          store.put(dadosCompletos, chaveConta);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+
+      const resumoLeve = {
+        nome: dadosCompletos.nome,
+        titulo: dadosCompletos.titulo,
+        bio: dadosCompletos.bio,
+        avatar: dadosCompletos.avatar && !dadosCompletos.avatar.startsWith("data:") ? dadosCompletos.avatar : "",
+        accentColor: dadosCompletos.accentColor,
+        bgColor: dadosCompletos.bgColor,
+        bgOverlay: dadosCompletos.bgOverlay
+      };
+
+      try {
+        localStorage.setItem(USER_KEY, email);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosCompletos));
+        localStorage.setItem("xpstore_" + chaveConta, JSON.stringify(dadosCompletos));
+      } catch {
+        try {
+          localStorage.setItem(USER_KEY, email);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(resumoLeve));
+          localStorage.setItem("xpstore_" + chaveConta, JSON.stringify(resumoLeve));
+        } catch {}
+      }
+    }
+
+    function lerContasAuth() {
+      try {
+        const contas = JSON.parse(localStorage.getItem(AUTH_KEY) || "{}");
+        return contas && typeof contas === "object" && !Array.isArray(contas) ? contas : {};
+      } catch {
+        return {};
+      }
+    }
+
+    // Guarda só o hash da senha (proteção básica: sem servidor não há autenticação real)
+    async function hashSenha(email, senha) {
+      const bytes = new TextEncoder().encode(email + ":" + senha);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return "sha256:" + Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function salvarContaAuth(email, senha) {
+      try {
+        const contas = lerContasAuth();
+        contas[email] = senha;
+        localStorage.setItem(AUTH_KEY, JSON.stringify(contas));
+        return true;
+      } catch { return false; }
+    }
+
+    const authTabsWrap = document.getElementById("auth-tabs");
+    const tabs = Array.from(document.querySelectorAll(".auth-tab"));
+    const switchBtn = document.getElementById("btn-switch-mode");
+    const switchText = document.getElementById("switch-text");
+    const authHeader = document.getElementById("auth-header");
+    const authFooterNote = document.getElementById("auth-footer-note");
+    const eyebrow = document.getElementById("auth-eyebrow");
+    const heading = document.getElementById("auth-heading");
+    const subtitle = document.getElementById("auth-subtitle");
+    const submitBtn = document.getElementById("btn-submit");
+
+    const groupUsername = document.getElementById("group-username");
+    const groupConfirm = document.getElementById("group-confirm");
+    const loginOptions = document.getElementById("login-options");
+    const forgotLink = document.getElementById("forgot-link");
+    const emailLabel = document.querySelector('label[for="email"]');
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirm-password");
+    const usernameInput = document.getElementById("username");
+    const rememberInput = document.getElementById("remember-me");
+    const feedback = document.getElementById("form-feedback");
+
+    let currentMode = "login";
+    let textSwapTimer = null;
+
+    function toggleCollapsible(wrapper, show, focusables = []) {
+      wrapper.classList.toggle("is-collapsed", !show);
+      wrapper.setAttribute("aria-hidden", String(!show));
+      focusables.forEach(el => {
+        el.tabIndex = show ? 0 : -1;
+      });
+    }
+
+    function setMode(mode) {
+      if (mode === currentMode) return;
+      currentMode = mode;
+      const isRegister = mode === "register";
+
+      // Desliza o indicador da aba
+      authTabsWrap.classList.toggle("is-register", isRegister);
+
+      tabs.forEach(t => {
+        const active = t.dataset.mode === mode;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+
+      // Expande / recolhe os campos suavemente
+      toggleCollapsible(groupUsername, isRegister, [usernameInput]);
+      toggleCollapsible(groupConfirm, isRegister, [confirmInput]);
+      toggleCollapsible(loginOptions, !isRegister, [rememberInput]);
+
+      forgotLink.classList.toggle("is-hidden", isRegister);
+      forgotLink.tabIndex = isRegister ? -1 : 0;
+      feedback.hidden = true;
+
+      // Transição suave nos textos do cabeçalho e rodapé do card
+      authHeader.classList.add("is-swapping");
+      authFooterNote.classList.add("is-swapping");
+      submitBtn.classList.add("is-swapping");
+
+      clearTimeout(textSwapTimer);
+      textSwapTimer = setTimeout(() => {
+        if (isRegister) {
+          eyebrow.textContent = "NOVO JOGADOR";
+          heading.textContent = "Criar Conta";
+          subtitle.textContent = "Preencha os dados abaixo para registrar sua conta na XP Store.";
+          emailLabel.textContent = "E-mail";
+          emailInput.placeholder = "seuemail@exemplo.com";
+          passwordInput.setAttribute("autocomplete", "new-password");
+          submitBtn.textContent = "CADASTRAR CONTA";
+          switchText.textContent = "Já possui uma conta?";
+          switchBtn.textContent = "Entrar agora";
+        } else {
+          eyebrow.textContent = "ACESSO À CONTA";
+          heading.textContent = "Bem-vindo de volta";
+          subtitle.textContent = "Insira suas credenciais para entrar na XP Store.";
+          emailLabel.textContent = "E-mail";
+          emailInput.placeholder = "seuemail@exemplo.com";
+          passwordInput.setAttribute("autocomplete", "current-password");
+          submitBtn.textContent = "ENTRAR NA CONTA";
+          switchText.textContent = "Ainda não tem conta?";
+          switchBtn.textContent = "Cadastre-se agora";
+        }
+
+        authHeader.classList.remove("is-swapping");
+        authFooterNote.classList.remove("is-swapping");
+        submitBtn.classList.remove("is-swapping");
+      }, 150);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => setMode(tab.dataset.mode));
+    });
+
+    switchBtn.addEventListener("click", () => {
+      setMode(currentMode === "login" ? "register" : "login");
+    });
+
+    // Mostrar / Ocultar senha
+    const togglePasswordBtn = document.getElementById("toggle-password");
+    togglePasswordBtn.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePasswordBtn.textContent = isPassword ? "Ocultar" : "Mostrar";
+    });
+
+    // Recuperar senha
+    forgotLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      feedback.hidden = false;
+      feedback.className = "form-feedback is-info";
+      feedback.textContent = "Esta versão de demonstração não envia e-mails. Se esqueceu a senha, crie uma conta com outro e-mail.";
+      emailInput.focus();
+    });
+
+    async function aplicarPerfilDaConta(emailNormalizado, passVal) {
+      if (await ehEmailDemo(emailNormalizado)) {
+        const salvo = (await lerPerfilConta(emailNormalizado)) || {};
+        const perfil = { ...CONTA_DEMO.perfil, ...salvo };
+        // completa o que estiver vazio (ou o avatar antigo, que não existe)
+        ["avatar", "banner", "pageBgImage"].forEach(k => {
+          if (!perfil[k] || perfil[k] === "Assets/ryanperfil.jpg") perfil[k] = CONTA_DEMO.perfil[k];
+        });
+        await salvarPerfilAtivoEConta(emailNormalizado, perfil);
+        localStorage.setItem("xpstore_conta_demo", emailNormalizado);
+        return;
+      }
+
+      if (currentMode === "register") {
+        if (!salvarContaAuth(emailNormalizado, await hashSenha(emailNormalizado, passVal))) {
+          throw new Error("armazenamento cheio");
+        }
+        const novoPerfil = {
+          ...DEFAULT_PERFIL,
+          nome: usernameInput.value.trim(),
+          titulo: "NOVO JOGADOR",
+          bio: "Explorando o catálogo da XP Store."
+        };
+        // conta nova começa zerada: não herda perfil de conta antiga com o mesmo e-mail
+        await salvarPerfilAtivoEConta(emailNormalizado, novoPerfil);
+        return;
+      }
+
+      const salvo = await lerPerfilConta(emailNormalizado);
+      if (salvo) {
+        await salvarPerfilAtivoEConta(emailNormalizado, salvo);
+      } else {
+        const nomeBase = emailNormalizado.includes("@")
+          ? emailNormalizado.split("@")[0]
+          : emailNormalizado;
+        await salvarPerfilAtivoEConta(emailNormalizado, {
+          ...DEFAULT_PERFIL,
+          nome: nomeBase || DEFAULT_PERFIL.nome
+        });
+      }
+    }
+
+    // Validação e redirecionamento
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedback.hidden = true;
+
+      const emailVal = emailInput.value.trim();
+      const emailNormalizado = emailVal.toLowerCase();
+      const passVal = passwordInput.value;
+
+      if (currentMode === "register" && usernameInput.value.trim().length < 3) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "Escolha um nome de usuário com pelo menos 3 caracteres.";
+        usernameInput.focus();
+        return;
+      }
+
+      if (!emailVal) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "Por favor, preencha seu e-mail.";
+        emailInput.focus();
+        return;
+      }
+
+      if (passVal.length < (currentMode === "register" ? 6 : 4)) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = currentMode === "register"
+          ? "A senha deve ter pelo menos 6 caracteres."
+          : "A senha deve ter pelo menos 4 caracteres.";
+        passwordInput.focus();
+        return;
+      }
+
+      if (!(window.crypto && window.crypto.subtle)) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "Seu navegador não permite o login nesta forma de acesso. Abra o site por http://localhost ou HTTPS.";
+        return;
+      }
+
+      const contasCadastradas = lerContasAuth();
+
+      const demo = await ehEmailDemo(emailNormalizado);
+
+      if (currentMode === "register" && (demo || contasCadastradas[emailNormalizado])) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "Este e-mail já está cadastrado. Use a aba Entrar.";
+        emailInput.focus();
+        return;
+      }
+
+      if (currentMode === "login") {
+        const guardada = demo ? CONTA_DEMO.loginHash : contasCadastradas[emailNormalizado];
+        const hash = await hashSenha(emailNormalizado, passVal);
+        // contas antigas guardavam a senha em texto puro (nunca aceitar o próprio hash como senha)
+        const textoPuro = guardada && !guardada.startsWith("sha256:") && guardada === passVal;
+        if (!guardada || (guardada !== hash && !textoPuro)) {
+          feedback.hidden = false;
+          feedback.className = "form-feedback is-error";
+          feedback.textContent = guardada
+            ? "Senha incorreta para esta conta."
+            : "Conta não encontrada. Cadastre-se primeiro.";
+          passwordInput.focus();
+          return;
+        }
+        if (!demo && textoPuro) salvarContaAuth(emailNormalizado, hash);
+      }
+
+      if (currentMode === "register" && passVal !== confirmInput.value) {
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "As senhas não coincidem.";
+        confirmInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = currentMode === "login" ? "ENTRANDO..." : "CRIANDO CONTA...";
+
+      try {
+        await aplicarPerfilDaConta(emailNormalizado, passVal);
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = currentMode === "login" ? "ENTRAR NA CONTA" : "CADASTRAR CONTA";
+        feedback.hidden = false;
+        feedback.className = "form-feedback is-error";
+        feedback.textContent = "Não foi possível salvar a conta (armazenamento do navegador cheio ou bloqueado). Libere espaço e tente de novo.";
+        return;
+      }
+
+      feedback.hidden = false;
+      feedback.className = "form-feedback is-success";
+      feedback.textContent = currentMode === "login"
+        ? "Login realizado com sucesso! Redirecionando..."
+        : "Conta criada com sucesso! Redirecionando...";
+
+      setTimeout(() => {
+        window.location.href = "Inicio.html";
+      }, 900);
+    });
+  </script>
+
+<script src="tema-perfil.js"></script>
+</body>
+</html>

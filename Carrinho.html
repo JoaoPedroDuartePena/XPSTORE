@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>if (!localStorage.getItem("xpstore_usuario_logado")) location.replace("Index.html");</script>
+  <meta name="theme-color" content="#070b10">
+  <meta name="description" content="Revise seus jogos selecionados, escolha a forma de pagamento e conclua a compra na XP Store.">
+  <title>CARRINHO | XP STORE</title>
+  <link rel="stylesheet" href="fontes.css">
+  <link rel="stylesheet" href="Carrinho.css">
+  <link rel="icon" type="image/png" href="Assets/logo.png">
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="Inicio.html" class="brand" aria-label="XP Store — início">
+        <img src="Assets/logo.png" alt="Logo XP STORE">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="Biblioteca.html" class="nav-icon" aria-label="Biblioteca" title="Biblioteca">
+          <img src="SVG/Livro.svg" alt="Biblioteca">
+        </a>
+        <a class="nav-icon is-active" href="#top" aria-label="Carrinho" title="Carrinho">
+          <img src="SVG/Carrinho.svg" alt="Carrinho">
+        </a>
+
+        <span class="nav-divider"></span>
+
+        <a href="Perfil.html" class="nav-icon profile-icon" aria-label="Conta" title="Conta">
+          <img src="SVG/Perfil.svg" alt="Perfil">
+          <span class="account-label">CONTA</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div class="linha-led"></div>
+
+  <main class="page-shell">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">FINALIZAR PEDIDO</p>
+        <h1>Seu Carrinho</h1>
+      </div>
+      <span class="heading-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="cart-layout">
+      <div class="cart-left">
+        <article class="featured-cart-card" id="featured-card">
+          <div class="featured-cart-art">
+            <img id="featured-art-img" src="Assets/Jogos/2077/banner.webp" alt="Capa de Elden Ring: Shadow of the Erdtree">
+            <button class="btn-remove-cart" id="btn-remove-featured" type="button">
+              Remover do carrinho
+            </button>
+          </div>
+          <div class="featured-cart-bar">
+            <h2 id="featured-title">ELDEN RING: SHADOW OF THE ERDTREE</h2>
+            <strong id="featured-price">R$ 160,90</strong>
+          </div>
+        </article>
+
+        <section class="payment-box" aria-labelledby="payment-title">
+          <div class="payment-header">
+            <h3 id="payment-title">Formas de Pagamento</h3>
+            <span>Ambiente Seguro</span>
+          </div>
+
+          <div class="payment-methods" role="radiogroup" aria-label="Escolher forma de pagamento">
+            <label class="payment-option is-selected" data-method="pix">
+              <input type="radio" name="pagamento" value="pix" checked>
+              <div class="payment-info">
+                <strong>PIX — Aprovação Imediata</strong>
+                <span>Liberação instantânea na biblioteca com código QR</span>
+              </div>
+              <span class="payment-tag">5% OFF EXTRA</span>
+            </label>
+
+            <label class="payment-option" data-method="cartao">
+              <input type="radio" name="pagamento" value="cartao">
+              <div class="payment-info">
+                <strong>Cartão de Crédito</strong>
+                <span>Até 6x sem juros (Visa, Mastercard, Elo)</span>
+              </div>
+            </label>
+
+            <label class="payment-option" data-method="carteira">
+              <input type="radio" name="pagamento" value="carteira">
+              <div class="payment-info">
+                <strong>Carteira Digital / Débito</strong>
+                <span>PayPal, NuPay, PicPay ou Mercado Pago</span>
+              </div>
+            </label>
+
+            <label class="payment-option" data-method="boleto">
+              <input type="radio" name="pagamento" value="boleto">
+              <div class="payment-info">
+                <strong>Boleto Bancário</strong>
+                <span>Compensação em até 2 dias úteis</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- DETALHES DINÂMICOS DO MÉTODO SELECIONADO -->
+          <div class="payment-details-wrap">
+            <!-- PIX -->
+            <div class="payment-details-panel" data-panel="pix">
+              <p class="panel-note">Desconto de <strong>5% aplicado automaticamente</strong> no total. O QR Code expira em 30 minutos após confirmar o pedido.</p>
+              <div class="pix-copy-row">
+                <input type="text" class="pay-input pix-code-box" id="pix-code" readonly value="00020126580014BR.GOV.BCB.PIX0136xpstore-pagamentos@xpstore.com.br5204000053039865802BR">
+                <button type="button" class="btn-copy-pix" id="btn-copy-pix">Copiar código</button>
+              </div>
+            </div>
+
+            <!-- CARTÃO DE CRÉDITO -->
+            <div class="payment-details-panel" data-panel="cartao" hidden>
+              <div class="pay-grid">
+                <label class="pay-field pay-span-2">
+                  <span>Número do Cartão <strong class="card-brand-badge" id="card-brand">VISA / MASTER / ELO</strong></span>
+                  <input type="text" class="pay-input" id="card-number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+                </label>
+
+                <label class="pay-field pay-span-2">
+                  <span>Nome Impresso no Cartão</span>
+                  <input type="text" class="pay-input" id="card-holder" placeholder="COMO ESTÁ NO CARTÃO">
+                </label>
+
+                <label class="pay-field">
+                  <span>Validade</span>
+                  <input type="text" class="pay-input" id="card-expiry" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+                </label>
+
+                <label class="pay-field">
+                  <span>CVV</span>
+                  <input type="text" class="pay-input" id="card-cvv" inputmode="numeric" maxlength="4" placeholder="123">
+                </label>
+
+                <label class="pay-field pay-span-2">
+                  <span>Parcelamento</span>
+                  <select class="pay-select" id="card-installments"></select>
+                </label>
+              </div>
+            </div>
+
+            <!-- CARTEIRA DIGITAL -->
+            <div class="payment-details-panel" data-panel="carteira" hidden>
+              <p class="panel-note">Selecione a carteira digital para redirecionamento seguro:</p>
+              <div class="wallet-grid" id="wallet-grid">
+                <button type="button" class="wallet-btn is-active" data-wallet="PayPal">PayPal</button>
+                <button type="button" class="wallet-btn" data-wallet="NuPay">NuPay</button>
+                <button type="button" class="wallet-btn" data-wallet="PicPay">PicPay</button>
+                <button type="button" class="wallet-btn" data-wallet="Mercado Pago">Mercado Pago</button>
+              </div>
+              <label class="pay-field" style="margin-top: 12px;">
+                <span>E-mail ou Chave da Carteira</span>
+                <input type="email" class="pay-input" id="wallet-email" placeholder="seuemail@exemplo.com">
+              </label>
+            </div>
+
+            <!-- BOLETO -->
+            <div class="payment-details-panel" data-panel="boleto" hidden>
+              <div class="pay-grid">
+                <label class="pay-field">
+                  <span>CPF do Pagador</span>
+                  <input type="text" class="pay-input" id="boleto-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+                </label>
+                <div class="pay-field">
+                  <span>Vencimento</span>
+                  <input type="text" class="pay-input" id="boleto-due" readonly>
+                </div>
+              </div>
+              <p class="panel-note" style="margin-top: 10px;">Os jogos são liberados na biblioteca assim que o banco confirmar o pagamento.</p>
+            </div>
+
+            <!-- CUPOM DE DESCONTO -->
+            <div class="coupon-section">
+              <div class="coupon-row">
+                <input type="text" class="pay-input" id="coupon-input" placeholder="Cupom promocional (ex: XP10, SENAI15)">
+                <button type="button" class="btn-coupon" id="btn-apply-coupon">Aplicar</button>
+              </div>
+              <p class="coupon-feedback" id="coupon-feedback"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="cart-right" aria-label="Resumo do carrinho">
+        <div class="products-panel">
+          <div class="products-header">
+            <h3>Lista dos Produtos</h3>
+            <span id="cart-count-badge">3 itens</span>
+          </div>
+
+          <ul class="products-list" id="products-list">
+          </ul>
+        </div>
+
+        <div class="total-panel">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal-value">R$ 407,79</span>
+          </div>
+          <div class="total-row discount-row" id="discount-row">
+            <span id="discount-label">Desconto PIX (5%)</span>
+            <span id="discount-value">- R$ 20,39</span>
+          </div>
+          <div class="total-main">
+            <span>PREÇO TOTAL</span>
+            <strong id="total-value">R$ 387,40</strong>
+          </div>
+          <button class="btn-checkout" id="btn-checkout" type="button">
+            FINALIZAR COMPRA
+          </button>
+          <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="profile">
+    <div class="footer-container">
+      <div class="footer-topo">
+        <div class="footer-marca">
+          <img src="Assets/logo.png" alt="Logo XP STORE">
+          <div>
+            <span class="footer-titulo">XP STORE</span>
+            <p class="footer-slogan">O seu universo digital de jogos em alto contraste.</p>
+          </div>
+        </div>
+
+        <nav class="footer-links">
+          <a href="Inicio.html">Início</a>
+          <a href="Biblioteca.html">Biblioteca</a>
+          <a href="Inicio.html#lancamentos">Lançamentos</a>
+          <a href="Inicio.html#promocoes">Promoções</a>
+          <a href="Carrinho.html">Carrinho</a>
+          <a href="Perfil.html">Perfil</a>
+        </nav>
+      </div>
+
+      <div class="footer-base">
+        <span>© 2026 XP STORE. Todos os direitos reservados.</span>
+        <span>Desenvolvido por <strong>Agatha Patricio</strong>, <strong>Bernardo Ferreira</strong>, <strong>João Pena</strong> e <strong>Ryan Marques</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const productsList = document.getElementById("products-list");
+    const featuredCard = document.getElementById("featured-card");
+    const featuredTitle = document.getElementById("featured-title");
+    const featuredPrice = document.getElementById("featured-price");
+    const featuredArtImg = document.getElementById("featured-art-img");
+    const btnRemoveFeatured = document.getElementById("btn-remove-featured");
+    const subtotalEl = document.getElementById("subtotal-value");
+    const discountRow = document.getElementById("discount-row");
+    const discountLabel = document.getElementById("discount-label");
+    const discountValue = document.getElementById("discount-value");
+    const totalEl = document.getElementById("total-value");
+    const countBadge = document.getElementById("cart-count-badge");
+    const checkoutStatus = document.getElementById("checkout-status");
+    const installmentsSelect = document.getElementById("card-installments");
+
+    let metodoAtual = "pix";
+    let cupomAtivo = null;
+
+    const CUPONS = {
+      XP10: { tipo: "percent", valor: 0.10, texto: "Cupom XP10 (10%)" },
+      SENAI15: { tipo: "percent", valor: 0.15, texto: "Cupom SENAI15 (15%)" },
+      XPSTORE: { tipo: "fixed", valor: 25.00, texto: "Cupom XPSTORE (R$ 25)" }
+    };
+
+    // Valores monetários trabalhados em centavos inteiros (evita erro de R$ 0,01 com decimais)
+    function formatarBRL(valor) {
+      return "R$ " + Math.max(0, valor).toFixed(2).replace(".", ",");
+    }
+    function centavos(v) { return Math.round((Number(v) || 0) * 100); }
+    function brlCent(c) { return formatarBRL(c / 100); }
+
+    function atualizarParcelas(totalCent) {
+      const prevIndex = installmentsSelect.selectedIndex >= 0 ? installmentsSelect.selectedIndex : 0;
+      installmentsSelect.innerHTML = "";
+      for (let i = 1; i <= 6; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        // o resto da divisão vai para a primeira parcela, assim a soma sempre fecha o total
+        const base = Math.floor(totalCent / i);
+        const primeira = base + (totalCent - base * i);
+        opt.textContent = primeira === base
+          ? `${i}x de ${brlCent(base)} sem juros`
+          : `1x de ${brlCent(primeira)} + ${i - 1}x de ${brlCent(base)} sem juros`;
+        installmentsSelect.appendChild(opt);
+      }
+      if (prevIndex < installmentsSelect.options.length) {
+        installmentsSelect.selectedIndex = prevIndex;
+      }
+    }
+
+    // ===== CARRINHO SALVO NO NAVEGADOR =====
+    const CART_KEY = "xp_store_carrinho" + "_" + (localStorage.getItem("xpstore_usuario_logado") || "visitante");
+    const LIB_KEY = "xp_store_biblioteca" + "_" + (localStorage.getItem("xpstore_usuario_logado") || "visitante");
+
+    function lerLista(chave) {
+      try {
+        const lista = JSON.parse(localStorage.getItem(chave) || "[]");
+        return Array.isArray(lista) ? lista : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarLista(chave, lista) {
+      try { localStorage.setItem(chave, JSON.stringify(lista)); return true; } catch { return false; }
+    }
+
+    function criar(tag, classe, texto) {
+      const el = document.createElement(tag);
+      if (classe) el.className = classe;
+      if (texto) el.textContent = texto;
+      return el;
+    }
+
+    function renderizarItens() {
+      productsList.innerHTML = "";
+      lerLista(CART_KEY).filter(j => j && j.titulo).forEach(jogo => {
+        jogo.preco = Number(jogo.preco) || 0;
+        const row = criar("li", "product-row");
+        row.dataset.id = jogo.id;
+        row.dataset.name = jogo.titulo;
+        row.dataset.price = jogo.preco;
+        row.dataset.cover = (jogo.imagem || "").replace(/^\.\.\//, "");
+        const thumb = criar("div", "product-thumb");
+        const img = criar("img");
+        img.src = row.dataset.cover;
+        img.alt = jogo.titulo;
+        thumb.appendChild(img);
+
+        const meta = criar("div", "product-meta");
+        meta.append(criar("strong", "", jogo.titulo), criar("span", "", "PC • Edição Digital"));
+
+        const acoes = criar("div", "product-actions");
+        const remover = criar("button", "btn-row-remove", "✕");
+        remover.type = "button";
+        remover.title = "Remover item";
+        remover.setAttribute("aria-label", "Remover " + jogo.titulo);
+        acoes.append(criar("span", "product-price", formatarBRL(jogo.preco)), remover);
+
+        row.append(thumb, meta, acoes);
+        productsList.appendChild(row);
+      });
+    }
+
+    function removerItem(row) {
+      salvarLista(CART_KEY, lerLista(CART_KEY).filter(j => j.id !== row.dataset.id));
+      row.remove();
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const rows = Array.from(productsList.querySelectorAll(".product-row"));
+      let subtotal = 0; // em centavos
+
+      rows.forEach(row => {
+        subtotal += centavos(row.dataset.price);
+      });
+
+      let descontoTotal = 0; // em centavos
+      const partesDesconto = [];
+
+      if (subtotal > 0 && metodoAtual === "pix") {
+        descontoTotal += Math.round(subtotal * 0.05);
+        partesDesconto.push("PIX 5%");
+      }
+
+      if (subtotal > 0 && cupomAtivo) {
+        if (cupomAtivo.tipo === "percent") {
+          descontoTotal += Math.round(subtotal * cupomAtivo.valor);
+        } else {
+          descontoTotal += Math.min(subtotal - descontoTotal, centavos(cupomAtivo.valor));
+        }
+        partesDesconto.push(cupomAtivo.texto);
+      }
+
+      const totalFinal = Math.max(0, subtotal - descontoTotal);
+
+      subtotalEl.textContent = brlCent(subtotal);
+      totalEl.textContent = brlCent(totalFinal);
+      countBadge.textContent = rows.length === 1 ? "1 item" : `${rows.length} itens`;
+
+      if (descontoTotal > 0) {
+        discountRow.hidden = false;
+        discountLabel.textContent = `Desconto (${partesDesconto.join(" + ")})`;
+        discountValue.textContent = `- ${brlCent(descontoTotal)}`;
+      } else {
+        discountRow.hidden = true;
+      }
+
+      atualizarParcelas(totalFinal);
+
+      if (rows.length === 0) {
+        featuredCard.hidden = true;
+        productsList.innerHTML = `<li class="empty-cart">O seu carrinho está vazio. <a href="Inicio.html">Explorar jogos</a></li>`;
+        return;
+      }
+
+      let activeRow = productsList.querySelector(".product-row.is-active") || rows[0];
+      activeRow.classList.add("is-active");
+      featuredCard.hidden = false;
+      featuredTitle.textContent = activeRow.dataset.name;
+      featuredPrice.textContent = formatarBRL(parseFloat(activeRow.dataset.price));
+      if (featuredArtImg && activeRow.dataset.cover) { featuredArtImg.src = activeRow.dataset.cover; featuredArtImg.alt = "Capa de " + activeRow.dataset.name; }
+    }
+
+    productsList.addEventListener("click", (e) => {
+      const removeBtn = e.target.closest(".btn-row-remove");
+      const row = e.target.closest(".product-row");
+
+      if (removeBtn && row) {
+        removerItem(row);
+        return;
+      }
+
+      if (row) {
+        productsList.querySelectorAll(".product-row").forEach(r => r.classList.remove("is-active"));
+        row.classList.add("is-active");
+        atualizarCarrinho();
+      }
+    });
+
+    btnRemoveFeatured.addEventListener("click", () => {
+      const activeRow = productsList.querySelector(".product-row.is-active");
+      if (activeRow) {
+        removerItem(activeRow);
+      }
+    });
+
+    // ===== SELEÇÃO DE PAGAMENTO =====
+    const paymentOptions = Array.from(document.querySelectorAll(".payment-option"));
+    const paymentPanels = Array.from(document.querySelectorAll(".payment-details-panel"));
+
+    function selecionarPagamento(method) {
+      metodoAtual = method;
+      paymentOptions.forEach(opt => {
+        const input = opt.querySelector('input[type="radio"]');
+        const ativo = input.value === method;
+        input.checked = ativo;
+        opt.classList.toggle("is-selected", ativo);
+      });
+
+      paymentPanels.forEach(panel => {
+        panel.hidden = panel.dataset.panel !== method;
+      });
+
+      atualizarCarrinho();
+    }
+
+    paymentOptions.forEach(option => {
+      const radio = option.querySelector('input[type="radio"]');
+      option.addEventListener("click", () => selecionarPagamento(radio.value));
+      radio.addEventListener("change", () => selecionarPagamento(radio.value));
+    });
+
+    // ===== COPIAR CÓDIGO PIX =====
+    const btnCopyPix = document.getElementById("btn-copy-pix");
+    const pixCodeInput = document.getElementById("pix-code");
+    btnCopyPix.addEventListener("click", () => {
+      navigator.clipboard?.writeText(pixCodeInput.value).catch(() => {});
+      pixCodeInput.select();
+      btnCopyPix.textContent = "Código copiado ✓";
+      setTimeout(() => { btnCopyPix.textContent = "Copiar código"; }, 2200);
+    });
+
+    // ===== MÁSCARAS DO CARTÃO E CPF =====
+    const cardNumber = document.getElementById("card-number");
+    const cardBrand = document.getElementById("card-brand");
+    cardNumber.addEventListener("input", () => {
+      const digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
+      cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      if (digits.startsWith("4")) cardBrand.textContent = "VISA";
+      else if (/^5[1-5]/.test(digits)) cardBrand.textContent = "MASTERCARD";
+      else if (/^(4011|5067|6362|650)/.test(digits)) cardBrand.textContent = "ELO";
+      else cardBrand.textContent = "VISA / MASTER / ELO";
+    });
+
+    const cardExpiry = document.getElementById("card-expiry");
+    cardExpiry.addEventListener("input", () => {
+      const digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+      cardExpiry.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+    });
+
+    const cardCvv = document.getElementById("card-cvv");
+    cardCvv.addEventListener("input", () => {
+      cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 4);
+    });
+
+    const boletoCpf = document.getElementById("boleto-cpf");
+    boletoCpf.addEventListener("input", () => {
+      const d = boletoCpf.value.replace(/\D/g, "").slice(0, 11);
+      boletoCpf.value = d
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d)/, "$1.$2")
+        .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    });
+
+    // Data de vencimento do boleto (+3 dias)
+    const venc = new Date();
+    venc.setDate(venc.getDate() + 3);
+    document.getElementById("boleto-due").value = venc.toLocaleDateString("pt-BR");
+
+    // ===== CARTEIRA DIGITAL =====
+    document.querySelectorAll(".wallet-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".wallet-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    // ===== CUPOM PROMOCIONAL =====
+    const couponInput = document.getElementById("coupon-input");
+    const couponFeedback = document.getElementById("coupon-feedback");
+    document.getElementById("btn-apply-coupon").addEventListener("click", () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!code) {
+        cupomAtivo = null;
+        couponFeedback.textContent = "";
+        atualizarCarrinho();
+        return;
+      }
+      if (CUPONS[code]) {
+        if (cupomAtivo === CUPONS[code]) {
+          couponFeedback.style.color = "#ff8c9a";
+          couponFeedback.textContent = "Esse cupom já está aplicado.";
+          return;
+        }
+        if (productsList.querySelectorAll(".product-row").length === 0) {
+          couponFeedback.style.color = "#ff8c9a";
+          couponFeedback.textContent = "Adicione um jogo ao carrinho para usar o cupom.";
+          return;
+        }
+        cupomAtivo = CUPONS[code];
+        couponFeedback.style.color = "#6ee7a8";
+        couponFeedback.textContent = `${cupomAtivo.texto} aplicado com sucesso!`;
+        atualizarCarrinho();
+      } else {
+        cupomAtivo = null;
+        couponFeedback.style.color = "#ff8c9a";
+        couponFeedback.textContent = "Cupom inválido. Tente XP10, SENAI15 ou XPSTORE.";
+        atualizarCarrinho();
+      }
+    });
+
+    // ===== FINALIZAR COMPRA =====
+    document.getElementById("btn-checkout").addEventListener("click", () => {
+      const rows = productsList.querySelectorAll(".product-row");
+      if (rows.length === 0) {
+        checkoutStatus.textContent = "Adicione pelo menos um jogo antes de finalizar.";
+        return;
+      }
+      if (!localStorage.getItem("xpstore_usuario_logado")) {
+        checkoutStatus.textContent = "Entre na sua conta para finalizar a compra. Redirecionando para o login...";
+        setTimeout(() => { location.href = "Index.html"; }, 1500);
+        return;
+      }
+      if (metodoAtual === "cartao") {
+        const numero = cardNumber.value.replace(/\D/g, "");
+        if (!cartaoValido(numero)) {
+          checkoutStatus.textContent = "Número de cartão inválido. Confira os dígitos.";
+          cardNumber.focus();
+          return;
+        }
+        const holder = document.getElementById("card-holder");
+        if (holder && holder.value.trim().length < 3) {
+          checkoutStatus.textContent = "Informe o nome impresso no cartão.";
+          holder.focus();
+          return;
+        }
+        if (!validadeOk(cardExpiry.value)) {
+          checkoutStatus.textContent = "Validade inválida ou vencida. Use o formato MM/AA.";
+          cardExpiry.focus();
+          return;
+        }
+        if (!/^\d{3,4}$/.test(cardCvv.value)) {
+          checkoutStatus.textContent = "Informe o CVV (3 ou 4 dígitos).";
+          cardCvv.focus();
+          return;
+        }
+      }
+      if (metodoAtual === "boleto" && !cpfValido(boletoCpf.value)) {
+        checkoutStatus.textContent = "Informe um CPF válido para gerar o boleto.";
+        boletoCpf.focus();
+        return;
+      }
+      const comprados = lerLista(CART_KEY).filter(j => j && j.titulo);
+      const jaTem = lerLista(LIB_KEY);
+      const novaBiblioteca = jaTem.concat(comprados.filter(j => !jaTem.some(b => b.id === j.id)));
+      // Só esvazia o carrinho se a biblioteca foi gravada com sucesso
+      if (!salvarLista(LIB_KEY, novaBiblioteca)) {
+        checkoutStatus.textContent = "Não foi possível concluir o pedido (armazenamento do navegador cheio). Nada foi cobrado.";
+        return;
+      }
+      salvarLista(CART_KEY, []);
+      cupomAtivo = null;
+      couponInput.value = "";
+      couponFeedback.textContent = "";
+      renderizarItens();
+      atualizarCarrinho();
+      checkoutStatus.textContent = "Pedido confirmado! Os jogos foram enviados para a sua biblioteca.";
+    });
+
+    // ===== VALIDAÇÕES DE PAGAMENTO =====
+    function cartaoValido(num) {          // algoritmo de Luhn
+      if (num.length < 13 || num.length > 19) return false;
+      let soma = 0, dobra = false;
+      for (let i = num.length - 1; i >= 0; i--) {
+        let d = +num[i];
+        if (dobra) { d *= 2; if (d > 9) d -= 9; }
+        soma += d; dobra = !dobra;
+      }
+      return soma % 10 === 0;
+    }
+    function validadeOk(v) {
+      const m = /^(\d{2})\/(\d{2})$/.exec(v.trim());
+      if (!m) return false;
+      const mes = +m[1], ano = 2000 + +m[2];
+      if (mes < 1 || mes > 12) return false;
+      const hoje = new Date();
+      return ano > hoje.getFullYear() || (ano === hoje.getFullYear() && mes >= hoje.getMonth() + 1);
+    }
+    function cpfValido(v) {
+      const c = v.replace(/\D/g, "");
+      if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+      for (let t = 9; t < 11; t++) {
+        let s = 0;
+        for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+        if (((s * 10) % 11) % 10 !== +c[t]) return false;
+      }
+      return true;
+    }
+
+    window.addEventListener("pageshow", e => { if (e.persisted) { renderizarItens(); atualizarCarrinho(); } });
+
+    renderizarItens();
+    atualizarCarrinho();
+  </script>
+
+  <script src="tema-perfil.js"></script>
+</body>
+</html>
